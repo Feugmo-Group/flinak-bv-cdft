@@ -5,21 +5,19 @@ build-backend = "hatchling.build"
 [project]
 name = "ionax"
 version = "2.0.0"
-description = "Poisson-Nernst-Planck with Classical Density Functional Theory — pure JAX"
+description = "Butler-Volmer classical density functional theory of Cr dissolution and Ni20Cr dealloying in molten FLiNaK (code and data of the paper)"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [
     { name = "Conrard Tetsassi Feugmo", email = "giresse.feugmo@gmail.com" },
 ]
 keywords = [
-    "electrochemistry",
-    "density functional theory",
-    "ion transport",
-    "Poisson-Nernst-Planck",
+    "molten salt",
+    "FLiNaK",
+    "corrosion",
+    "classical density functional theory",
+    "Butler-Volmer",
     "JAX",
-    "GPU",
-    "lithium batteries",
-    "LiPON",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

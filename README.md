@@ -8,7 +8,7 @@ This repository holds the code and the data of the paper: the digitized curves, 
 
 | path | content |
 |---|---|
-| `src/ionax/` | the `ionax` package; the model of the paper is `ionax.bvddft` (Butler–Volmer cDFT), built on `ionax.cdft` (FMT and MSA functionals) |
+| `src/ionax/` | the Python code, imported as `ionax`; the model of the paper is `ionax.bvddft` (Butler–Volmer cDFT), built on `ionax.cdft` (FMT and MSA functionals) |
 | `configs/system/` | species, sizes and charges of the FLiNaK systems (`flinak_ni20cr.yaml`, `flinak_ni20cr_complex.yaml`) |
 | `examples/chan2024_ni20cr_flinak/` | fit, table and figure scripts of the paper |
 | `examples/chan2024_ni20cr_flinak/md/` | ReaxFF (LAMMPS) inputs, cell builders and analysis scripts for the Cr and Ni speciation runs; settings are in `md/MD_SETTINGS.md` |
