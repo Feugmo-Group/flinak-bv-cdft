@@ -1,0 +1,31 @@
+# Static (Equilibrium) Solver Configuration
+# For steady-state density profile calculations
+
+equilibrium:
+  method: gummel
+  max_iter: 2000
+  tol: 1.0e-10
+  relaxation: 0.2  # More conservative for stability
+  verbose: true
+  
+  # Continuation method for high potentials
+  continuation:
+    enabled: true
+    initial_potential_fraction: 0.1
+    steps: 10
+    
+# Poisson solver for electrostatics
+poisson:
+  method: direct
+  tol: 1.0e-14
+  
+# Physics options
+physics:
+  include_hs: true    # Hard-sphere (FMT)
+  include_msa: true   # MSA correlations
+  include_vext: true  # External potential (soft walls)
+  
+# Output
+output:
+  save_convergence: true
+  save_chemical_potential: true

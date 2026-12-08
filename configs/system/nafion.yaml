@@ -1,0 +1,66 @@
+# Nafion Membrane System Configuration
+
+system:
+  name: nafion
+  description: Perfluorosulfonic acid proton exchange membrane
+  
+# Physical parameters (SI units)
+physical:
+  temperature: 353.0           # K (80°C operating)
+  dielectric_constant: 40.0    # Hydrated value
+  equivalent_weight: 1100.0    # g/mol
+  
+# Mobile ions
+ions:
+  proton:
+    name: H+
+    valence: 1
+    diameter: 0.28e-9          # Hydrated proton
+    diffusivity: 5.0e-10       # m²/s in Nafion
+    
+  # Contaminant cations (optional)
+  cobalt:
+    name: Co2+
+    valence: 2
+    diameter: 0.21e-9
+    diffusivity: 2.5e-11       # m²/s in Nafion
+    exchange_constant: 50.0    # vs H+
+    
+  nickel:
+    name: Ni2+
+    valence: 2
+    diameter: 0.20e-9
+    diffusivity: 2.0e-11
+    exchange_constant: 40.0
+    
+# Fixed charge (sulfonate groups)
+fixed_charge:
+  type: gaussian
+  density: 1.1e27              # m⁻³
+  width: 0.5e-9                # Distribution width
+  
+# Geometry (nanochannel)
+geometry:
+  type: 1d_channel
+  channel_width: 3.0e-9        # m
+  nx: 150
+  
+# Hydration dependence
+hydration:
+  lambda: 14.0                 # H2O/SO3- ratio
+  # Permittivity model: eps_r = 4 + 76 * lambda/22
+  
+# Boundary conditions
+boundary:
+  type: neumann                # No-flux at walls
+  
+# Model physics
+model:
+  include_hard_sphere: true
+  include_msa: true
+  include_fixed_charge: true
+  
+# Experimental reference
+reference:
+  conductivity: 0.06           # S/cm at lambda=14
+  source: "Zawodzinski et al. 1993, Kreuer et al. 2004"

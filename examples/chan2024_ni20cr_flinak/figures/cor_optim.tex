@@ -1,0 +1,67 @@
+% cor_optim: how the inverse problem is solved (forward model, residual, LM, derivatives)
+% Sources: ionax-bvtddft-corrosion/manuscript/jes_flinak/sections/methods.tex
+%   Anderson depth 6, mixing 0.05, damped iteration stalls: methods.tex:12-14
+%   implicit differentiation: methods.tex:14-16; src/ionax/bvddft/steady_grad.py:8-10,51-88
+%   FD check 5e-4: methods.tex:22-23
+%   size continuation 0.16 nm, 12 steps: methods.tex:27-30
+%   ESDIRK Kvaerno3, scaled variables, 12 decades, 3e4 vs 2e3 steps: methods.tex:33-41
+%   ohmic drop bisection + Newton: methods.tex:41-44
+%   LM on log10|i| or log10 Q, forward mode, s^2 (J^T J)^-1: methods.tex:47-53
+%   optimistix LM, diffrax ForwardMode, kvaerno3: examples/chan2024_ni20cr_flinak/fit_ni20cr.py:176-177,343,358
+\documentclass[tikz]{standalone}
+\input{_preamble.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\scriptsize, >=Stealth,
+  blk/.style={draw=#1, line width=1pt, fill=#1!8, rounded corners=3pt,
+    align=flush left, inner sep=3pt, anchor=north west, minimum height=1.75cm},
+  flow/.style={->, line width=1.2pt, uwcharcoal2},
+  der/.style={->, line width=0.9pt, acc3, densely dashed}]
+
+  % ---- row 1: forward model ----
+  \node[blk=uwcharcoal, fill=uwcharcoal, text=white, text width=1.7cm, align=center] (th) at (0,0)
+  {\bfseries parameters\\[1pt]\Large$\theta$\\[1pt]\scriptsize\mdseries $k_0$, $\alpha$, $E_0$, $E_\mathrm{crit}$,\\ $D_p$, $D_s$, \dots};
+
+  \node[blk=uwblue, text width=4.2cm] (dl) at ([xshift=0.45cm]th.north east)
+  {{\color{uwblue}\bfseries 1. Double layer: \mdseries fixed point $x = G(x;\theta)$}\\[1pt]
+   Anderson, depth 6, mixing 0.05\\
+   (plain damped iteration stalls)\\[1pt]
+   0.65\,nm ions: size continuation\\ from 0.16\,nm in 12 steps};
+
+  \node[blk=acc2, text width=4.2cm] (tr) at ([xshift=0.45cm]dl.north east)
+  {{\color{acc2}\bfseries 2. Stiff transient (diffrax)}\\[1pt]
+   L-stable ESDIRK (Kvaerno3)\\
+   scaled variables: $c$ spans 12 decades\\
+   10\,ks hold: $\approx2\times10^3$ steps\\ (Kvaerno5 exhausted $3\times10^4$)\\[1pt]
+   ohmic drop: bisection + Newton};
+
+  \node[blk=uwgold, text width=2.45cm] (res) at ([xshift=0.45cm]tr.north east)
+  {{\color{uwgold!75!black}\bfseries 3. Residual}\\[1pt]
+   $\log_{10}|i|$ or $\log_{10}Q$\\ + dealloyed depths\\ + priors};
+
+  % ---- row 2: derivatives and optimizer ----
+  \node[draw=acc3, line width=1pt, fill=acc3!7, rounded corners=3pt, text width=8.75cm,
+        align=flush left, inner sep=3pt, anchor=north west] (jac)
+        at ([yshift=-0.4cm]dl.south west)
+  {{\color{acc3}\bfseries Forward-mode Jacobian $J$.} Fixed point: implicit differentiation (\texttt{custom\_jvp}):\\[2pt]
+   \hspace*{1em}$(I - \partial_x G)\,\dot x = \partial_\theta G\,\dot\theta$
+   \ \ by GMRES (lineax); \ vs finite differences: $5\times10^{-4}$\\[2pt]
+   Integrator: forward mode through the ESDIRK steps};
+
+  \node[draw=uwblue, line width=1pt, fill=uwblue, text=white, rounded corners=3pt,
+        text width=2.45cm, align=flush left, inner sep=3pt, anchor=north west] (lm)
+        at (res.west |- jac.north)
+  {\bfseries 4. Levenberg--\\Marquardt \mdseries(optimistix)\\[1pt]
+   error bars $s^2(J^\top J)^{-1}$};
+
+  % ---- flow ----
+  \draw[flow] (th.east |- dl.center) -- (dl.west);
+  \draw[flow] (dl.east) -- (tr.west);
+  \draw[flow] (tr.east) -- (res.west);
+  \draw[flow] (res.south) -- (lm.north);
+  \draw[flow] (lm.south) -- ++(0,-0.2) -| node[pos=0.25, below, font=\sffamily\tiny, text=uwcharcoal, inner sep=1pt]
+        {update $\theta$, repeat to convergence} (th.south);
+  \draw[der] (dl.south) -- (dl.south |- jac.north);
+  \draw[der] (tr.south) -- (tr.south |- jac.north);
+  \draw[der] (jac.east |- lm.west) -- node[above, font=\sffamily\tiny, text=acc3] {$J$} (lm.west);
+\end{tikzpicture}
+\end{document}

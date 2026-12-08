@@ -1,0 +1,36 @@
+% Shared preamble for standalone TikZ figures in NSEM presentations.
+% Used by every figure file: \input{_preamble.tex} after \documentclass.
+\usepackage[T1]{fontenc}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit,
+  backgrounds, calc, patterns, decorations.markings, shadows,
+  decorations.pathreplacing, fadings, matrix, arrows}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{xcolor}
+
+% UW Gold palette (matches main deck)
+\definecolor{uwblue}{RGB}{0,62,126}
+\definecolor{uwblue2}{RGB}{0,93,170}
+\definecolor{uwice}{RGB}{200,220,240}
+\definecolor{uwgold}{RGB}{200,150,10}
+\definecolor{uwgoldlt}{RGB}{245,196,0}
+\definecolor{uwcharcoal}{RGB}{20,24,40}
+\definecolor{uwcharcoal2}{RGB}{38,45,68}
+\definecolor{uwcream}{RGB}{255,248,220}
+\definecolor{acc1}{RGB}{210,45,30}
+\definecolor{acc2}{RGB}{0,160,70}
+\definecolor{acc3}{RGB}{160,70,180}
+\definecolor{successgreen}{RGB}{34,139,34}
+\definecolor{warnorange}{RGB}{200,100,0}
+\definecolor{darkgray2}{RGB}{40,40,50}
+\definecolor{lightgray2}{RGB}{248,245,235}
+
+% Highlight macros (mirror main deck)
+\newcommand{\hlt}[1]{\textcolor{acc1}{\textbf{#1}}}
+\newcommand{\hb}[1]{\textcolor{uwgold}{\textbf{#1}}}
+\newcommand{\hg}[1]{\textcolor{acc2}{\textbf{#1}}}

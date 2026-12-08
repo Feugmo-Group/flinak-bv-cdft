@@ -1,0 +1,6 @@
+# CUDA GPU backend, float64 — high-precision HPC (slower than float32).
+# Requires warp-lang built with double-precision support.
+use_warp:    true
+warp_device: cuda:0
+jax_device:  gpu
+dtype:       float64

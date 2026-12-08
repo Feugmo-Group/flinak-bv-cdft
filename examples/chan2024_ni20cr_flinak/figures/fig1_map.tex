@@ -1,0 +1,105 @@
+% JES FLiNaK paper, Fig. 1 — experiment-to-model map (plan P4.2).
+% Left: data sets; middle: model components with the parameters each data set
+% fixes; right: outputs. Solid arrows: fitted or computed; dashed red: blind tests.
+% Palette and styles follow examples/lipon_landscape/figures/fig1_pipeline.tex.
+% Compile: pdflatex fig1_map.tex  (then copy fig1_map.pdf to
+%          results/bvddft/figures_jes/fig1.pdf)
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{tikz,amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,backgrounds,fit,calc}
+
+\definecolor{Cinp} {RGB}{219,234,254}   % blue-100   data
+\definecolor{Binp} {RGB}{37,99,235}     % blue-600
+\definecolor{Cproc}{RGB}{241,245,249}   % slate-100  model component
+\definecolor{Bproc}{RGB}{71,85,105}     % slate-600
+\definecolor{Clp}  {RGB}{254,243,199}   % amber-100  fitted parameters
+\definecolor{Blp}  {RGB}{180,83,9}      % amber-700
+\definecolor{Cout} {RGB}{209,250,229}   % green-100  output
+\definecolor{Bout} {RGB}{21,128,61}     % green-700
+\definecolor{Bdec} {RGB}{185,28,28}     % red-700    blind test
+
+\tikzset{
+  inp/.style ={rectangle,rounded corners=4pt,draw=Binp,fill=Cinp,line width=0.9pt,
+               text width=4.6cm,align=left,inner sep=6pt,font=\footnotesize\sffamily,minimum height=1.25cm},
+  proc/.style={rectangle,rounded corners=3pt,draw=Bproc,fill=Cproc,line width=0.8pt,
+               text width=5.4cm,align=left,inner sep=6pt,font=\footnotesize\sffamily,minimum height=1.25cm},
+  outbox/.style={rectangle,rounded corners=4pt,draw=Bout,fill=Cout,line width=1.2pt,
+               text width=4.2cm,align=left,inner sep=6pt,font=\footnotesize\sffamily,minimum height=1.0cm},
+  head/.style={font=\small\sffamily\bfseries,anchor=south},
+  par/.style ={text=Blp},
+  fitarr/.style ={-{Stealth[length=2.6mm,width=2.1mm]},line width=0.9pt,gray!70!black},
+  blind/.style  ={-{Stealth[length=2.6mm,width=2.1mm]},line width=0.9pt,Bdec,dashed},
+}
+
+\begin{document}
+\begin{tikzpicture}[node distance=0.42cm]
+
+%% ── column 1: experimental data ─────────────────────────────────────────────
+\node[inp] (D1) {\textbf{Molten-salt capacitance}\\ RPM and LiCl, cDFT and MC (Frischknecht 2014)};
+\node[inp,below=of D1] (D2) {\textbf{Pure Cr, 1\,mV/s polarization}\\ to the saturation peak, as measured (Chan 2023)};
+\node[inp,below=of D2] (D3) {\textbf{Pure Cr, +1.20\,V hold}\\ \ce{K3CrF6} film step (Chan 2023)};
+\node[inp,below=of D3] (D4) {\textbf{Pure Ni, 1\,mV/s polarization}\\ to the \ce{NiF2} film peak (Chan 2024)};
+\node[inp,below=of D4] (D5) {\textbf{Ni20Cr holds}\\ $Q(t)$ and depth at +1.75 and +2.10\,V (Chan 2024)};
+\node[inp,below=of D5] (D6) {\textbf{Microstructure}\\ grain size 351\,\textmu m, $D_{\mathrm{GB}}/D_{\mathrm{lat}}\approx10^4$ (Chan 2024)};
+\node[inp,below=of D6] (D7) {\textbf{Reactive MD of Cr in FLiNaK}\\ ReaxFF force field of Arkoub 2024, 624 atoms (Sec.~4.3)};
+
+%% ── column 2: model components (fitted parameters in amber) ────────────────
+\node[proc,right=1.3cm of D1] (M1) {\textbf{1\enspace cDFT double layer}\\ FMT + MSA, primitive FLiNaK;
+  $F_i(U)$, $\varphi_{\mathrm{rp}}$ (bare or complex)\quad{\color{Blp}$\varepsilon=2$ (5)}};
+\node[proc,right=1.3cm of D2] (M2) {\textbf{2\enspace Butler--Volmer, concentration form}\\ Cr$\to$Cr$^{3+}$, closure none / PB / FMT / cDFT\\
+  {\color{Blp}$k_1,\alpha_1,E_{0,1},E_{\mathrm{pzc}}$ + cathodic background; $R_s=0$}};
+\node[proc,right=1.3cm of D3] (M3) {\textbf{3\enspace Salt film}\\ precipitation at $c_{\mathrm{sat}}$, series transport\\
+  {\color{Blp}$k_p,\ D_f$ (film rate constant, diffusivity)}};
+\node[proc,right=1.3cm of D4] (M4) {\textbf{4\enspace Ni$\to$Ni$^{2+}$}\\ Nernst cap and \ce{NiF2} solubility cap\\
+  {\color{Blp}$k_{\mathrm{Ni}},\alpha_{\mathrm{Ni}},E_{0,\mathrm{Ni}},c_{\mathrm{sat}}^{\mathrm{Ni}}$}};
+\node[proc,right=1.3cm of D5] (M5) {\textbf{5\enspace Alloy supply + Stage II front}\\ $\dot h = s(E)\,D_pc_{\mathrm{sat}}/\bigl(c_{\mathrm{dep}}\sqrt{h^2+h_{\min}^2}\bigr)$\\
+  {\color{Blp}$D_s,\ E_{\mathrm{crit}},\ D_p,\ h_{\min}$}};
+\node[proc,right=1.3cm of D6] (M6) {\textbf{6\enspace 3D alloy}\\ harmonic-mean $D(\mathbf r)$, grain-boundary fast paths\\
+  {\color{Blp}no fitted parameter}};
+\node[proc,right=1.3cm of D7] (M7) {\textbf{7\enspace Species model}\\ bare ions or rigid fluoro-complexes\\
+  {\color{Blp}complex size and charge from MD and crystal data}};
+
+%% ── column 3: outputs ───────────────────────────────────────────────────────
+\node[outbox,right=1.3cm of M1,yshift=0.15cm] (O1) {\textbf{$C_d$ curves} (Fig.~2)};
+\node[outbox,below=0.32cm of O1] (O2) {\textbf{FLiNaK double layer}: $F_i$ and $\varphi_{\mathrm{rp}}$, bare ions and complexes (Figs.~3--4)};
+\node[outbox,below=0.32cm of O2] (O3) {\textbf{Cr Tafel slope} vs.\ Doniger 2022 (700\,$^\circ$C, iR-corrected)};
+\node[outbox,below=0.32cm of O3] (O4) {\textbf{Pure Cr +1.80\,V hold}};
+\node[outbox,below=0.32cm of O4] (O5) {\textbf{Ni20Cr +1.90\,V hold}\\ charge and depth (Fig.~7)};
+\node[outbox,below=0.32cm of O5] (O6) {\textbf{Ni20Cr 1\,mV/s curve} (Fig.~7)};
+\node[outbox,below=0.32cm of O6] (O7) {\textbf{Intergranular depletion} (Fig.~8)};
+\node[outbox,below=0.32cm of O7] (O8) {\textbf{Cr coordination and complex size} (Sec.~4.3)};
+
+%% ── headers ─────────────────────────────────────────────────────────────────
+\node[head,text=Binp] at ($(D1.north)+(0,0.25)$) {experimental data};
+\node[head,text=Bproc] at ($(M1.north)+(0,0.25)$) {model component \;({\color{Blp}fitted})};
+\node[head,text=Bout] at ($(O1.north)+(0,0.25)$) {output tested};
+
+%% ── arrows: data -> model (fit or computed) ─────────────────────────────────
+\draw[fitarr] (D1) -- (M1);
+\draw[fitarr] (D2) -- (M2);
+\draw[fitarr] (D3) -- (M3);
+\draw[fitarr] (D4) -- (M4);
+\draw[fitarr] (D5) -- (M5);
+\draw[fitarr] (D6) -- (M6);
+\draw[fitarr] (D7) -- (M7);
+%% model -> output: computed (solid) or blind (dashed red)
+\draw[fitarr] (M1.east) -- (O1.west);
+\draw[fitarr] (M1.east) -- (O2.west);
+\draw[fitarr] (M2.east) -- (O3.west);
+\draw[blind]  (M3.east) -- (O4.west);
+\draw[blind]  (M4.east) -- (O5.west);
+\draw[blind]  (M5.east) -- (O5.west);
+\draw[blind]  (M5.east) -- (O6.west);
+\draw[fitarr] (M6.east) -- (O7.west);
+\draw[fitarr] (M7.east) -- (O8.west);
+%% the double layer feeds the kinetics
+\draw[fitarr] (M1.south) -- (M2.north);
+
+%% ── legend ──────────────────────────────────────────────────────────────────
+\node[font=\footnotesize\sffamily,anchor=north] at ($(M7.south)+(0,-0.35)$) {
+  \tikz\draw[fitarr](0,0)--(0.7,0);\ fitted or computed \qquad
+  \tikz\draw[blind](0,0)--(0.7,0);\ blind test (not used in any fit)};
+
+\end{tikzpicture}
+\end{document}

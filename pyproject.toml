@@ -1,0 +1,126 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ionax"
+version = "2.0.0"
+description = "Poisson-Nernst-Planck with Classical Density Functional Theory — pure JAX"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Conrard Tetsassi Feugmo", email = "giresse.feugmo@gmail.com" },
+]
+keywords = [
+    "electrochemistry",
+    "density functional theory",
+    "ion transport",
+    "Poisson-Nernst-Planck",
+    "JAX",
+    "GPU",
+    "lithium batteries",
+    "LiPON",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+requires-python = ">=3.10"
+
+# JAX is NOT listed here — pick cpu or gpu extra below.
+dependencies = [
+    "equinox>=0.11.0",
+    "diffrax>=0.5.0",
+    "optax>=0.1.7",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.7.0",
+    "hydra-core>=1.3.0",
+    "omegaconf>=2.3.0",
+]
+
+[project.optional-dependencies]
+# Pick exactly one of cpu / gpu at install time (pip / conda users).
+cpu = ["jax[cpu]>=0.4.20"]
+gpu = ["jax[cuda12]>=0.4.20", "warp-lang>=1.0"]
+docs = [
+    "sphinx>=7.0",
+    "furo>=2024.1.29",
+    "myst-parser>=2.0",
+    "sphinx-autoapi>=3.0",
+    "sphinx-copybutton>=0.5",
+]
+
+# PEP 735 dependency groups — used by `uv sync` automatically.
+[dependency-groups]
+dev = [
+    "jax[cpu]>=0.4.20",
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4.0",
+    "mypy>=1.0",
+    "pre-commit>=3.0",
+]
+
+[project.urls]
+Homepage   = "https://github.com/Feugmo-Group/flinak-bv-cdft"
+Repository = "https://github.com/Feugmo-Group/flinak-bv-cdft"
+
+[project.scripts]
+ionax = "ionax.cli:main"
+
+# ---------------------------------------------------------------------------
+# Hatchling — package discovery
+# ---------------------------------------------------------------------------
+[tool.hatch.build.targets.wheel]
+packages = ["src/ionax"]
+
+# ---------------------------------------------------------------------------
+# uv — default extras so plain `uv sync` also pulls in JAX (CPU)
+# ---------------------------------------------------------------------------
+[tool.uv]
+
+[tool.uv.sources]
+# Pin to the JAX nightly index when needed (uncomment):
+# jax = { index = "https://storage.googleapis.com/jax-releases/jax_cuda_releases.html" }
+
+# ---------------------------------------------------------------------------
+# Ruff — linting + formatting (replaces black + isort + flake8)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ionax"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+# ---------------------------------------------------------------------------
+# Mypy
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true

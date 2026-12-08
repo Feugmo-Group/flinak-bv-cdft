@@ -1,0 +1,62 @@
+# Ni20Cr in molten FLiNaK at 600 C: primitive-model BV-DDFT system (plan step P2.2).
+#
+# Every number carries its source. "choice" marks a modelling decision still
+# open (settled in P2.3 / P2.4); "assumed" marks an order-of-magnitude value
+# that only affects fast (EDL-charging) time scales.
+# Potentials are V vs the K+/K pseudo-reference used by Chan et al.
+# Derived check (P2.2): density 2.034 g/cm3 and mean molar mass 41.29 g/mol give
+# [F-] = 49.26 mol/L, matching the 49.3 M used in Chan 2023's Nernst analysis.
+
+name: flinak_ni20cr
+temperature_K: 873.15
+
+salt:
+  composition_mol_frac: {LiF: 0.465, NaF: 0.115, KF: 0.420}   # eutectic; Chan 2024/2023, Doniger 2022
+  density_g_cm3: 2.0342          # 2.579 - 6.24e-4 T[K]; Williams et al., ORNL/TM-2006/12 (Janz data)
+  mean_molar_mass_g_mol: 41.291  # from composition
+  F_conc_mol_L: 49.26            # derived; Chan 2023 uses 49.3 M
+  packing_fraction: 0.470        # derived from the Shannon diameters below
+  eps_r: 2.0                     # choice: electronic polarizability only (eps_inf ~ 2 for alkali
+                                 # halides); Frischknecht 2014 treats eps as a parameter (10/5/2).
+                                 # Settled in P2.3 against the Frischknecht C_d benchmarks.
+
+# Diameters = 2 x Shannon (1976) ionic radii, CN 6 (Cr2+ high-spin).
+# The loader must enforce bulk electroneutrality by adjusting c(F-) (the rounded
+# cation values below sum to 49.265 M before the trace ions).
+# D: salt ions assumed 1e-5 cm2/s (order of magnitude; only the EDL charging time depends on it).
+species:
+  Li+:  {Z: 1,  sigma_nm: 0.152, D_cm2_s: 1.0e-5, c_mol_L: 22.91, role: salt}      # 0.465 x 49.26
+  Na+:  {Z: 1,  sigma_nm: 0.204, D_cm2_s: 1.0e-5, c_mol_L: 5.665, role: salt}      # 0.115 x 49.26
+  K+:   {Z: 1,  sigma_nm: 0.276, D_cm2_s: 1.0e-5, c_mol_L: 20.69, role: salt}      # 0.420 x 49.26
+  F-:   {Z: -1, sigma_nm: 0.266, D_cm2_s: 1.0e-5, c_mol_L: 49.26, role: salt}
+  Cr2+: {Z: 2,  sigma_nm: 0.160, D_cm2_s: 1.0e-5, c_mol_L: 2.5e-5, role: product}  # D: Chan 2023/2024 use 1e-5 for Cr(III) (assumed there too)
+  Cr3+: {Z: 3,  sigma_nm: 0.123, D_cm2_s: 1.0e-5, c_mol_L: 1.0e-6, role: product}  # initial Cr 0.67 ppm (Chan 2024 Table S1) x 2.034 g/cm3 / 52.0 g/mol = 2.6e-5 M total; the Cr2+/Cr3+ split is a choice
+  Ni2+: {Z: 2,  sigma_nm: 0.138, D_cm2_s: 1.0e-5, c_mol_L: 8.4e-5, role: product}  # 2.42 ppm Ni (Chan 2024 Table S1) x 2.034 g/cm3 / 58.69 g/mol
+
+electrochemistry:
+  reference: K+/K pseudo-reference (Chan); K+/K = -4.681 V vs F2/F- (Chan 2023), -4.63 V (Chan 2024)
+  couples:   # formal potentials, V vs K+/K, 600 C
+    Cr3+/Cr2+: {E0: 1.013, n: 1, source: "Chan 2023, most self-consistent value"}
+    Cr2+/Cr:   {E0: null,  n: 2, source: "conflict: 0.427 V at 1e-3 M (Chan 2023) vs 0.27-0.33 V (Chan 2024); resolve with the Chan group's 2022 thermodynamics paper"}
+    Ni2+/Ni:   {E: 1.75, at_c_mol_L: 1.0e-3, n: 2, source: "Chan 2024; ~2.1 V at NiF2 saturation"}
+  kinetics:  # fit parameters (P2.4/P2.6); priors from the analysis
+    Cr_anodic_n_alpha: {prior_range: [1.5, 3.0], source: "Chan 2023 (54-67 mV/dec) vs Doniger 2022 corrected (~128 mV/dec, 700 C)"}
+    Ni_anodic_n_alpha: {prior: 2.0, source: "Doniger 2022 corrected, 700 C"}
+  salt_film:
+    phase: K3CrF6
+    molar_mass_g_mol: 283.28
+    density_g_cm3: 2.66
+    Cr3_saturation_mol_L: 5.06e-2   # Chan 2023
+
+alloy:
+  composition_wt: {Ni: 80, Cr: 20}
+  grain_size_um: 351                  # Chan 2024
+  D_Cr_lattice_cm2_s: 8.71e-15        # Chan 2024 (printed as cm3/s)
+  D_Cr_gb_cm2_s: 9.55e-11             # Chan 2024
+  Cr_depleted_conc_mol_cm3: 0.034     # Chan 2024
+
+geometry:
+  # 1D domain from the electrode into the unstirred melt. The diffusion layer
+  # reaches sqrt(D t) ~ 3 mm at 10 ks, so L must be several mm: needs a
+  # geometric grid (nm near the wall, growing to ~0.1 mm), see plan P2.4.
+  L_mm: 5.0

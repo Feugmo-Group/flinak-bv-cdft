@@ -1,0 +1,6 @@
+# CUDA GPU backend, float32 — production HPC setting.
+# Requires warp-lang and a CUDA device visible to JAX.
+use_warp:    true
+warp_device: cuda:0
+jax_device:  gpu
+dtype:       float32

@@ -1,0 +1,42 @@
+# Revision (JES referees): solute speciation in FLiNaK with ReaxFF (Arkoub et al.), anneal-quench protocol.
+# Random start -> CG minimisation -> NVT at ${tanneal} K for ${nanneal} steps (ligand exchange is fast here, so the
+# first shell forgets the random start) -> linear quench to 873.15 K over ${nramp} steps -> NVT production at 873.15 K.
+# Volume fixed at the experimental 873 K density of FLiNaK (data file). Same force field, QEq and thermostat as in.cr_spec_gpu.
+# Vars: data, vseed, tanneal (1200), nanneal, nramp, nprod (steps; defaults below, run_revision_promax.sh sets 60, 15, 150 ps)
+variable tanneal index 1200.0
+variable nanneal index 800000
+variable nramp index 100000
+variable nprod index 2000000
+units real
+atom_style charge
+boundary p p p
+read_data ${data}
+pair_style reaxff NULL safezone 3.0 mincap 200
+pair_coeff * * ffield_NiCr-FLiNaK.ff Cr Ni F Li Na K
+fix q all qeq/reaxff 1 0.0 10.0 1e-6 reaxff
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 400
+thermo_style custom step temp pe etotal press vol
+
+minimize 1e-6 1e-8 2000 20000
+reset_timestep 0
+timestep 0.25
+velocity all create ${tanneal} ${vseed} dist gaussian
+fix nvt all nvt temp ${tanneal} ${tanneal} 25.0
+dump a all custom 400 anneal.lammpstrj id type q x y z
+dump_modify a sort id
+run ${nanneal}
+write_restart anneal_end.restart
+unfix nvt
+fix nvt all nvt temp ${tanneal} 873.15 25.0
+run ${nramp}
+undump a
+unfix nvt
+reset_timestep 0
+fix nvt all nvt temp 873.15 873.15 25.0
+dump d all custom 400 prod.lammpstrj id type q x y z
+dump_modify d sort id
+restart 200000 prod_a.restart prod_b.restart
+run ${nprod}
+write_restart prod_end.restart

@@ -1,0 +1,80 @@
+# LiPON solid electrolyte — Meng, Zheng, Lin, Sushko (2014)
+# All lengths in nm, energies in eV, temperature in K.
+
+name: lipon
+
+# Simulation conditions
+temperature: 300.0     # K
+applied_voltage: 0.01  # V  (small → linear-response conductivity)
+
+# Boundary-condition activation: ρ_BC(T) = ρ_bulk · exp(E_a·(1/kT_ref − 1/kT)).
+# Represents thermal activation of mobile Li from bound sites (paper §4.2
+# mechanism (i)). With bc_activation_eV=0 the BC is T-independent (legacy).
+# Calibration: bc_activation_eV≈0.018 reproduces the paper σ(T) rise.
+bc_activation_eV: 0.0
+bc_t_ref_K: 300.0
+
+# Grid: domain = n_a × a_lat  ×  n_b × b_lat  ×  n_c × c_lat
+grid:
+  n_a: 2              # unit cells in x (transport ⊥ direction)
+  n_b: 10             # unit cells in y (transport direction)
+  n_c: 5              # unit cells in z
+  pts_per_a: 16
+  pts_per_b: 1
+  pts_per_c: 16
+
+# LiPON lattice constants (nm) — Meng 2014 Table 1 convention.
+# NOTE axis mapping to the β-Li₃PO₄ Pmn2₁ crystal cell (a_c≈0.612, b_c≈0.524,
+# c_c≈0.486 nm): Meng a = 2×b_c (1.053 nm), Meng b = a_c (transport), Meng c = c_c.
+lattice:
+  a: 1.053
+  b: 0.612
+  c: 0.493
+  # Lattice-site placement for the I0/II0/II* Gaussian site densities:
+  #   du_holzwarth — real β-Li₃PO₄ fractional coordinates (Du & Holzwarth)
+  #   symmetric    — legacy symmetric 4/4/4-per-cell guess
+  sites: du_holzwarth
+
+# Dielectric constant
+dielectric: 16.6
+
+# Li+ species
+li:
+  name: "Li+"
+  valence: 1
+  diameter: 0.060      # nm
+  bulk_density: 6.02e-5  # nm⁻³
+  # Modified Arrhenius diffusion: D(T) = D0 × (T/300)^n × exp(-E_a / kT).
+  #
+  # ⚠ NON-PAPER CALIBRATION. Meng 2014 uses CONSTANT D = 1e-6 cm²/s (no
+  # activation, no prefactor). The values below were fitted to the paper's own
+  # digitized Fig 3 curve during Phase 13/14 debugging and make any "agreement"
+  # with the paper partly circular. For an honest paper-physics run override:
+  #   system.li.D0=1e-6 system.li.E_a=0 system.li.n_arrhenius=0 system.bc_activation_eV=0
+  # See docs/REVIEW_AND_RESEARCH_PLAN.md (meng2014 audit) before using defaults.
+  D0: 1.2256e-6        # cm²/s  (paper value: 1e-6, constant)
+  E_a: 0.0286          # eV     (paper value: 0 — parameter not in paper)
+  n_arrhenius: -0.7796 # (paper value: 0 — parameter not in paper)
+
+# Electron species
+elec:
+  name: "e-"
+  valence: -1
+  diameter: 0.001      # nm
+  bulk_density: 6.02e-5  # nm⁻³
+  diffusion_coeff: 1.0e-6  # cm²/s  (constant)
+
+# Grain-boundary fixed charge (positive, repels Li+, creates depletion barrier).
+# Value from Meng 2014 Table 1: ρ_f = 0.1 nm⁻².
+fixed_charge:
+  surface_density: 0.10  # nm⁻²  (paper value; not a tuning knob)
+
+# Square-well interaction depths (eV) between Li+ and lattice sites
+# Keys use underscores; the code maps them to ("Li+", "I0") etc.
+well_depths:
+  I0: 0.21
+  II0: 0.17
+  IIstar: 0.17
+
+# Square-well width factor γ (attractive shell: σ to γσ)
+gamma_sw: 1.2

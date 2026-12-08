@@ -1,0 +1,62 @@
+% fig_model (JES paper, Fig. 3): BV-cDFT inner/outer model, consistent rate law (three-referee revision).
+% Copied from talk-deep/tikz_figures/cor_model.tex. Compile: pdflatex fig_model.tex; cp fig_model.pdf ../../../results/bvddft/figures_jes/fig_model.pdf
+% Sources (ionax-bvtddft-corrosion/manuscript/jes_flinak/sections/model.tex):
+%   functional: model.tex:62-75; zone and Frumkin factor: model.tex:83-89;
+%   rate law: model.tex:106-111; E = E_app - i R_s: model.tex:115-116;
+%   outer diffusion D = 1e-5 cm2/s: model.tex:90; film c_sat = 5.06e-2 M,
+%   N_p = k_p(c_s - c_sat): model.tex:141-151; front: model.tex:170-174
+\documentclass[tikz]{standalone}
+\input{_preamble.tex}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\scriptsize, >=Stealth,
+  panel/.style={draw=#1, line width=1pt, fill=#1!7, rounded corners=3pt,
+    minimum height=4.0cm, inner sep=5pt, align=flush left, anchor=north west},
+  ttl/.style={fill=#1, text=white, font=\sffamily\bfseries\scriptsize,
+    rounded corners=2pt, inner xsep=4pt, inner ysep=2pt, anchor=north west},
+  link/.style={->, line width=1.3pt, uwcharcoal2}]
+
+  % ---------- inner ----------
+  \node[panel=uwblue, text width=4.2cm] (A) at (0,0) {};
+  \node[ttl=uwblue] at ([xshift=5pt,yshift=-5pt]A.north west)
+       {1 \;Inner: equilibrium cDFT};
+  \node[anchor=north west, text width=3.85cm, align=flush left] at ([xshift=6pt,yshift=-0.6cm]A.north west)
+  {$\Omega[\{\rho_i\}] = F_\mathrm{id} + F_\mathrm{Coul}$\\[1pt]
+   \hspace*{2.2em}$+\,F_\mathrm{hs}^\mathrm{WB\text{-}FMT} + F_\mathrm{corr}^\mathrm{MSA}$\\[3pt]
+   White Bear FMT + nonlocal MSA (Frischknecht 2014), Poisson for $\varphi$\\[3pt]
+   At each drop $U$: Frumkin factor\\[1pt]
+   \hspace*{0.6em}$F_i(U) = \langle\rho_i\rangle_\mathrm{zone}/\rho_{i,\mathrm{out}}$\\[1pt]
+   zone $\sigma_i/2 \le z \le 3\sigma_i/2$; $\varphi_\mathrm{rp}$, $\Delta\mu_\mathrm{rp}$};
+
+  % ---------- kinetics ----------
+  \node[panel=uwgold, text width=4.9cm] (B) at (5.4,0) {};
+  \node[ttl=uwgold] at ([xshift=5pt,yshift=-5pt]B.north west)
+       {2 \;Frumkin--Butler--Volmer rate at the metal};
+  \node[anchor=north west, text width=4.55cm, align=flush left] at ([xshift=6pt,yshift=-0.6cm]B.north west)
+  {$r = D(U)\,k_0\Big[a_\mathrm{M}\,e^{(1-\alpha)nf(E-E_0)}$\\[2pt]
+   \hspace*{3.2em}$-\,\dfrac{c_\mathrm{ox}}{c^\circ}\,e^{-\alpha n f(E-E_0)}\Big]$\\[3pt]
+   $D = e^{(\alpha n - Z_\mathrm{ox})f\varphi_\mathrm{rp} - \alpha\Delta\mu_\mathrm{rp}}$, \ $U = E - E_\mathrm{ref}$\\[2pt]
+   equilibrium potential unchanged by the double layer\\[2pt]
+   $E = E_\mathrm{app} - iR_s$ \ (ohmic drop)\\[2pt]
+   flux into the melt: $j_i = \nu_i\, r$};
+
+  % ---------- outer ----------
+  \node[panel=acc2, text width=4.85cm] (C) at (11.2,0) {};
+  \node[ttl=acc2] at ([xshift=5pt,yshift=-5pt]C.north west)
+       {3 \;Outer: transport (dynamic)};
+  \node[anchor=north west, text width=4.5cm, align=flush left] at ([xshift=6pt,yshift=-0.6cm]C.north west)
+  {Dilute traces diffuse over mm of melt,\\ $D = 10^{-5}$\,cm$^2$\,s$^{-1}$\\[2pt]
+   K$_3$CrF$_6$ film: $N_p = k_p(c_s - c_\mathrm{sat})$,\\ $c_\mathrm{sat} = 5.06\times10^{-2}$\,mol\,L$^{-1}$; series resistance\\[2pt]
+   Alloy side: Cr diffusion, $D_s$\\[2pt]
+   Stage II dealloying front:\\[1pt]
+   $\dfrac{dh}{dt} = s(E)\,\dfrac{D_p\,c_\mathrm{sat}}{c_\mathrm{dep}\big(\sqrt{h^2+h_\mathrm{min}^2}+L_f\big)}$};
+
+  % ---------- links ----------
+  \draw[link] ([yshift=-1.2cm]A.north east) -- node[above, font=\sffamily\tiny, text=uwcharcoal]
+       {$D(U)$} ([yshift=-1.2cm]B.north west);
+  \draw[link] ([yshift=-1.2cm]B.north east) -- node[above, font=\sffamily\tiny, text=uwcharcoal]
+       {$j_i$} ([yshift=-1.2cm]C.north west);
+  \draw[link, <-] ([yshift=-2.6cm]B.north east) -- node[below, font=\sffamily\tiny, text=uwcharcoal, align=center]
+       {$c_\mathrm{ox}$\\$c_s$} ([yshift=-2.6cm]C.north west);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,5 @@
+# CPU backend, float64 — default for development and CI.
+use_warp:    false
+warp_device: cpu
+jax_device:  cpu
+dtype:       float64

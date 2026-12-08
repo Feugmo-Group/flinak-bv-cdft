@@ -1,0 +1,102 @@
+% Standalone alternative for the JES graphical abstract. Compile with pdflatex.
+% Numerical comparisons are from the manuscript's Discussion and SI Table S3.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{HTML}{122838}
+\definecolor{muted}{HTML}{405866}
+\definecolor{canvas}{HTML}{EDF3F4}
+\definecolor{teal}{HTML}{007A79}
+\definecolor{pale teal}{HTML}{E2F2EF}
+\definecolor{orange}{HTML}{BC4A2F}
+\definecolor{pale orange}{HTML}{F8EBE3}
+\definecolor{rule}{HTML}{CFDDE0}
+
+\newcommand{\chargeRange}{27--383}
+\newcommand{\residualRange}{0.236--0.244}
+\tikzset{
+  left text/.style={anchor=west,align=left,inner sep=0pt},
+  card title/.style={left text,font=\fontsize{17}{19}\selectfont\bfseries},
+  body text/.style={left text,text=muted,font=\fontsize{12}{15}\selectfont},
+  small text/.style={left text,text=muted,font=\fontsize{10}{12}\selectfont},
+  metric/.style={left text,font=\fontsize{26}{29}\selectfont\bfseries},
+  flow/.style={teal,line width=1.15pt,-{Stealth[length=2.5mm]}},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={text=ink}]
+  \useasboundingbox (0,0) rectangle (27,13.5);
+  \fill[canvas] (0,0) rectangle (27,13.5);
+
+  \node[left text,text=teal,font=\fontsize{13}{16}\selectfont\bfseries]
+    at (1,12.53) {Ni20Cr corrosion in molten FLiNaK at 600\,\textdegree C};
+  \node[left text,font=\fontsize{29}{32}\selectfont\bfseries]
+    at (1,11.45) {From the molten-salt double layer to corrosion};
+  \node[body text,font=\fontsize{14}{17}\selectfont]
+    at (1,10.57) {Classical density functional theory supplies the interfacial correction to Butler--Volmer kinetics.};
+
+  % Equilibrium double layer.
+  \fill[white,rounded corners=10pt] (0.9,2.25) rectangle (9.6,9.72);
+  \node[card title] at (1.47,9.00) {Equilibrium double layer};
+  \node[body text] at (1.47,8.31) {Classical density functional theory};
+
+  \fill[pale teal,rounded corners=5pt] (1.47,4.65) rectangle (9.03,7.61);
+  \fill[ink,rounded corners=2pt] (1.67,4.88) rectangle (2.38,7.14);
+  \fill[white] (2.40,4.89) rectangle (4.42,7.14);
+  \draw[teal,line width=0.7pt,densely dashed] (4.42,4.89) -- (4.42,7.14);
+  \node[rotate=90,text=white,font=\fontsize{10}{12}\selectfont]
+    at (2.02,6.01) {Electrode};
+  \node[small text] at (2.56,7.35) {Double layer};
+  \node[small text] at (5.0,7.35) {Molten FLiNaK};
+  \foreach \px/\py/\rad in {2.76/5.17/2.5,2.82/5.82/2.5,2.74/6.43/2.5,2.82/6.89/2.5,
+                           3.85/5.42/2.5,3.85/6.43/2.5,4.89/5.11/2.5,5.17/6.82/2.5,
+                           6.19/5.97/2.5,6.87/6.64/2.5,7.53/5.20/2.5,8.55/6.51/2.5}{
+    \fill[teal] (\px,\py) circle[radius=\rad pt];
+  }
+  \foreach \px/\py in {3.31/5.17,3.32/5.79,3.30/6.43,3.32/6.89,4.00/5.98,4.10/6.94,
+                      4.98/6.00,5.68/5.39,6.03/6.75,7.03/5.53,7.67/6.33,8.43/5.46}{
+    \fill[orange] (\px,\py) circle[radius=3.7pt];
+  }
+  \node[small text] at (1.47,4.29) {Ion layering schematic};
+  \node[body text] at (1.47,3.37)
+    {Ion packing and electrostatic correlations\\determine the reaction-plane environment.};
+
+  % Kinetics and transport.
+  \fill[white,rounded corners=10pt] (10.12,2.25) rectangle (17.32,9.72);
+  \node[card title] at (10.65,9.00) {Corrosion rate law};
+  \node[body text] at (10.65,8.31) {Double-layer correction \(D(U)\)};
+  \fill[pale teal,rounded corners=5pt] (10.65,6.68) rectangle (16.79,7.60);
+  \node[text=teal,font=\fontsize{20}{24}\selectfont] at (13.72,7.14)
+    {\(r = D(U)\,r_{\mathrm{BV}}\)};
+  \node[body text] at (10.65,5.86)
+    {Changes the rate while preserving\\the equilibrium potential.};
+  \draw[teal,line width=0.8pt] (13.72,5.14) -- (13.72,4.69)
+    (12.06,4.69) -- (15.38,4.69);
+  \draw[flow] (12.06,4.69) -- (12.06,4.28);
+  \draw[flow] (15.38,4.69) -- (15.38,4.28);
+  \fill[canvas,rounded corners=4pt] (10.63,3.19) rectangle (13.48,4.20);
+  \fill[canvas,rounded corners=4pt] (13.76,3.19) rectangle (16.78,4.20);
+  \node[font=\fontsize{11}{13}\selectfont\bfseries] at (12.05,3.70) {Salt film};
+  \node[font=\fontsize{11}{13}\selectfont\bfseries] at (15.27,3.70) {Dealloying front};
+
+  % Evidence from the hold experiments.
+  \fill[white,rounded corners=10pt] (17.84,2.25) rectangle (26.1,9.72);
+  \node[card title] at (18.37,9.00) {Comparison with holds};
+  \node[body text] at (18.37,8.31) {Across tested double-layer descriptions};
+  \node[small text] at (18.37,7.37) {With kinetic parameters fixed};
+  \node[metric,text=orange] at (18.37,6.58) {\chargeRange};
+  \node[body text] at (18.37,5.93) {Predicted charge at +2.10 V (C\,cm\(^{-2}\))};
+  \draw[rule,line width=0.8pt] (18.37,5.42) -- (25.56,5.42);
+  \node[small text] at (18.37,4.95) {After refitting kinetic parameters};
+  \node[metric,text=teal] at (18.37,4.11) {\residualRange};
+  \node[body text] at (18.37,3.46) {Charge-fit RMS error (decades)};
+
+  \draw[flow] (9.62,6.21) -- (10.10,6.21);
+  \draw[flow] (17.34,6.21) -- (17.82,6.21);
+  \node[left text,text=teal,font=\fontsize{15}{18}\selectfont\bfseries]
+    at (1,1.38) {The measured charge leaves the double-layer contribution unresolved after refitting.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+# Cr speciation in FLiNaK with ReaxFF (Arkoub et al.), 873 K, NVT at the experimental density
+units real
+atom_style charge
+boundary p p p
+read_data ${data}
+pair_style reaxff NULL safezone 3.0 mincap 200
+pair_coeff * * ffield_NiCr-FLiNaK.ff Cr Ni F Li Na K
+fix q all qeq/reaxff 1 0.0 10.0 1e-6 reaxff
+neighbor 2.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 200
+thermo_style custom step temp pe etotal press vol
+
+minimize 1e-6 1e-8 2000 20000
+reset_timestep 0
+velocity all create 873.15 ${vseed} dist gaussian
+timestep 0.25
+fix nvt all nvt temp 873.15 873.15 25.0
+dump d all custom 400 prod.lammpstrj id type q x y z
+dump_modify d sort id
+# the first 25 ps are equilibration, the analysis discards them; default 200 ps, 1 ns: -var nsteps 4000000
+variable nsteps index 800000
+run ${nsteps}

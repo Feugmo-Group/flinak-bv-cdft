@@ -1,0 +1,15 @@
+# Newton-Krylov (JFNK) solver settings.
+# Used when solver_type=newton_krylov in run_fig3.py, or via CLI:
+#   ionax solver=newton_krylov
+#
+# GMRES restart=50 is needed for large grids (n_b>=100); restart=15 stalls.
+# fd_epsilon=1e-7 balances finite-difference accuracy vs. floating-point noise.
+
+max_iter:       1500
+tol_rho:        1.0e-5
+gmres_maxiter:  100
+gmres_restart:  50
+gmres_tol:      1.0e-4
+max_backtrack:  10
+fd_epsilon:     1.0e-7
+verbose:        true

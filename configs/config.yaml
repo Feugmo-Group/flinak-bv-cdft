@@ -1,0 +1,24 @@
+# PNP-cDFT Configuration
+
+defaults:
+  - compute: cpu_float64
+  - solver: equilibrium
+  - system: lipon
+  - _self_
+
+# Weights & Biases logging
+wandb:
+  enabled: false
+  project: pnp-cdft
+  entity: null          # set to your wandb username/team
+  tags: []
+  log_density_profiles: true   # log ρ(y) curves as wandb.Table
+
+# Figure saving
+plotting:
+  save_figures: false
+  figure_format: png
+  dpi: 150
+
+# Output directory (Hydra appends a timestamp subfolder automatically)
+output_dir: outputs

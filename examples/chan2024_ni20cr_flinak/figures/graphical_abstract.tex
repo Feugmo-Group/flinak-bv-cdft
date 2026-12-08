@@ -1,0 +1,109 @@
+% Compile this standalone figure with pdflatex.
+% Edit the data rows, text, colors, or coordinates directly in this file.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{shapes.geometric}
+
+\definecolor{ink}{HTML}{122838}
+\definecolor{muted}{HTML}{405866}
+\definecolor{paper}{HTML}{EDF3F4}
+\definecolor{teal}{HTML}{007A79}
+\definecolor{orange}{HTML}{BC4A2F}
+\definecolor{grid}{HTML}{D6E3E6}
+\definecolor{holdshade}{HTML}{EAF4F2}
+
+% Potential / accounted percent / measured depth / measured spread / model depth.
+% Percentages use (Cr in layer + Ni in salt) / measured Q from SI Table S2.
+% Depths are from Chan et al., JES 171, 081501 (2024), Table II
+% (doi:10.1149/1945-7111/ad6037), and the saved Ni20Cr no-double-layer fit.
+\newcommand{\holdData}{%
+  +1.75/38/0.81/0.18/1.1401,%
+  +1.90/33/10.90/3.45/11.8852,%
+  +2.10/13/12.00/2.83/11.8854%
+}
+\newcommand{\potentialLabel}{Applied potential (V vs K$^{+}$/K)}
+
+\tikzset{
+  text at left/.style={anchor=west,inner sep=0pt},
+  heading/.style={text at left,font=\fontsize{18}{21}\selectfont\bfseries},
+  description/.style={text at left,text=muted,font=\fontsize{12}{14}\selectfont},
+  model point/.style={diamond,fill=orange,inner sep=0pt,minimum size=6pt},
+  measured line/.style={ink,line width=0.9pt},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+                    every node/.style={font=\sffamily,text=ink}]
+  \useasboundingbox (0,0) rectangle (26.67,13.335);
+  \fill[paper] (0,0) rectangle (26.67,13.335);
+
+  \node[text at left,text=teal,font=\fontsize{13}{16}\selectfont\bfseries]
+    at (1.10,12.38) {Ni20Cr in molten FLiNaK at 600\,\textdegree C};
+  \node[text at left,font=\fontsize{28}{33}\selectfont\bfseries]
+    at (1.10,11.39) {What current reveals about dealloying};
+  \node[description,font=\fontsize{14}{17}\selectfont]
+    at (1.10,10.46) {Different double-layer models give similar fits after refitting.};
+
+  \fill[white,rounded corners=11pt] (1.00,2.21) rectangle (12.94,9.63);
+  \fill[white,rounded corners=11pt] (13.72,2.21) rectangle (25.66,9.63);
+  \node[heading] at (1.73,8.97) {Charge accounted for};
+  \node[description] at (1.73,8.31) {Estimated chromium loss + nickel recovered in salt};
+  \node[heading] at (14.45,8.97) {Dealloyed depth};
+  \node[description] at (14.45,8.31) {Cross-section after 10 ks};
+
+  % Percent bars.
+  \foreach \voltage/\percent/\observed/\spread/\predicted [count=\i from 0] in \holdData {
+    \pgfmathsetmacro{\rowY}{6.83-1.22*\i}
+    \pgfmathsetmacro{\barEnd}{2.88+8.74*\percent/100}
+    \node[anchor=east,font=\fontsize{11}{13}\selectfont]
+      at (2.72,\rowY) {\voltage};
+    \fill[grid] (2.88,{\rowY-0.19}) rectangle (11.62,{\rowY+0.19});
+    \fill[teal] (2.88,{\rowY-0.19}) rectangle (\barEnd,{\rowY+0.19});
+    \node[text at left,font=\fontsize{14}{16}\selectfont\bfseries]
+      at ({\barEnd+0.23},\rowY) {\percent\%};
+  }
+  \node[font=\fontsize{11}{13}\selectfont] at (7.25,3.13) {\potentialLabel};
+
+  % Depth plot. The y-axis scale is in drawing units per micrometre.
+  \def\depthBottom{3.56}
+  \def\depthScale{0.210}
+  \fill[holdshade] (19.00,\depthBottom) rectangle (20.69,7.15);
+  \foreach \tick in {0,5,10,15} {
+    \pgfmathsetmacro{\tickY}{\depthBottom+\tick*\depthScale}
+    \draw[grid,line width=0.7pt] (15.52,\tickY) -- (24.51,\tickY);
+    \node[anchor=east,font=\fontsize{10}{12}\selectfont] at (15.40,\tickY) {\tick};
+  }
+  \node[rotate=90,font=\fontsize{11}{13}\selectfont]
+    at (14.56,5.42) {Depth (\textmu m)};
+
+  \foreach \voltage/\percent/\observed/\spread/\predicted [count=\i from 0] in \holdData {
+    \pgfmathsetmacro{\columnX}{16.55+3.30*\i}
+    \pgfmathsetmacro{\measuredX}{\columnX-0.23}
+    \pgfmathsetmacro{\measuredY}{\depthBottom+\observed*\depthScale}
+    \pgfmathsetmacro{\errorTop}{\measuredY+\spread*\depthScale}
+    \pgfmathsetmacro{\errorBottom}{\measuredY-\spread*\depthScale}
+    \draw[measured line] (\measuredX,\errorBottom) -- (\measuredX,\errorTop);
+    \draw[measured line] ({\measuredX-0.11},\errorBottom) -- ({\measuredX+0.11},\errorBottom);
+    \draw[measured line] ({\measuredX-0.11},\errorTop) -- ({\measuredX+0.11},\errorTop);
+    \fill[ink] (\measuredX,\measuredY) circle[radius=2.7pt];
+    \node[model point] at ({\columnX+0.23},{\depthBottom+\predicted*\depthScale}) {};
+    \node[font=\fontsize{11}{13}\selectfont] at (\columnX,3.27) {\voltage};
+  }
+  \node[text=teal,font=\fontsize{10}{12}\selectfont\bfseries]
+    at (19.85,3.86) {Held out};
+  \node[font=\fontsize{11}{13}\selectfont] at (20.02,2.72) {\potentialLabel};
+
+  \draw[measured line] (18.25,7.65) -- (18.25,7.94);
+  \draw[measured line] (18.15,7.65) -- (18.35,7.65) (18.15,7.94) -- (18.35,7.94);
+  \fill[ink] (18.25,7.795) circle[radius=2.5pt];
+  \node[text at left,font=\fontsize{10}{12}\selectfont]
+    at (18.52,7.78) {Measured $\pm$ spread};
+  \node[model point] at (22.58,7.78) {};
+  \node[text at left,font=\fontsize{10}{12}\selectfont] at (22.84,7.78) {Model};
+
+  \node[text at left,text=teal,font=\fontsize{15}{18}\selectfont\bfseries]
+    at (1.10,1.30) {Measure attack depth and dissolved metals alongside current.};
+\end{tikzpicture}
+\end{document}

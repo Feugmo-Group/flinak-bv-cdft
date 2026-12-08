@@ -1,0 +1,27 @@
+# EMI-TFSI ionic liquid parameters (Lian et al. 2016, Sec. II)
+# All quantities in reduced units: σ=1, kT=1, τ_D = σ²/D
+
+name: emi_tfsi
+
+# Ion properties
+sigma: 1.0              # ion diameter [σ] — by definition
+valence: 1              # z = ±1
+lB_star: 1.834          # l_B/σ  (Bjerrum length / ion diameter)
+
+# Bulk thermodynamics
+rho_bulk: 0.29          # ρ* = ρσ³ (reduced bulk density, Lian 2016 Sec. II)
+
+# Geometry (1D slab)
+L: 20.0                 # slab width [σ]  (10 nm / 0.5 nm = 20σ)
+
+# Boundary conditions (step voltage applied at t=0)
+psi_left:  0.3          # left electrode  [kT/e]  (≈0.3V/0.026V ≈ 11.5 kT/e at 300K)
+psi_right: -0.3         # right electrode [kT/e]
+
+# Dispersion interactions
+epsilon_ii:   0.0       # ion-ion square-well depth [kT]  (Fig 4: sweep 0–0.7)
+epsilon_wall: 0.0       # ion-wall square-well depth [kT] (Figs 6-7: sweep 0–3)
+
+# Physical scales (for unit conversion / reference)
+# σ = 0.5 nm, D = 4.29e-11 m²/s, τ_D = σ²/D ≈ 5.83 ns
+# T = 298 K, ε_r = 11.9 (effective for EMI-TFSI near electrode)

@@ -1,0 +1,82 @@
+% cor_question: Ni20Cr in molten FLiNaK, the corroding interface (not to scale)
+% Sources: ionax-bvtddft-corrosion/manuscript/jes_flinak/sections/model.tex,
+% introduction.tex
+\documentclass[tikz]{standalone}
+\input{_preamble.tex}
+\begin{document}
+\begin{tikzpicture}[x=0.9cm, y=0.72cm, font=\sffamily\scriptsize, >=Stealth,
+  ion/.style={circle, inner sep=0pt, minimum size=#1},
+  cat/.style={ion=1.4mm, fill=uwblue!55, draw=uwblue},
+  an/.style={ion=1.9mm, fill=uwgoldlt!70, draw=uwgold},
+  crx/.style={ion=2.6mm, fill=acc3!70, draw=acc3, text=white, font=\sffamily\bfseries\fontsize{4}{4}\selectfont}]
+
+  % ---- alloy (left) ----
+  \fill[uwcharcoal2!25] (0,0) rectangle (2.3,3.4);
+  \foreach \x in {0.2,0.5,...,2.1}
+    \foreach \y in {0.2,0.5,...,3.2}
+      \fill[uwcharcoal2!55] (\x,\y) circle (0.6mm);
+  \foreach \p in {(0.35,0.8),(1.1,2.3),(1.7,0.5),(0.8,3.05),(1.4,1.4)}
+    \fill[acc3] \p circle (0.7mm);
+  \node[align=center, fill=white, fill opacity=0.85, text opacity=1, rounded corners=1pt,
+        inner sep=1.5pt] at (1.15,1.85) {\textbf{Ni20Cr}\\alloy};
+
+  % ---- porous Ni-rich dealloyed layer ----
+  \fill[uwcharcoal2!12] (2.3,0) rectangle (3.4,3.4);
+  \foreach \x/\y/\r in {2.55/0.4/0.13,2.95/0.9/0.16,2.6/1.5/0.12,3.1/2.0/0.14,
+                         2.7/2.6/0.15,3.15/3.05/0.11,2.9/0.15/0.09}
+    {\fill[uwcream] (\x,\y) circle (\r cm); \draw[uwgold!60, densely dotted] (\x,\y) circle (\r cm);}
+  \node[rotate=90, font=\sffamily\scriptsize, text=uwcharcoal] at (2.88,1.75) {porous Ni-rich layer};
+  \draw[acc1, very thick, dashed] (2.3,0) -- (2.3,3.4);
+  \node[acc1, font=\sffamily\bfseries\scriptsize, anchor=south] at (2.3,3.42) {front};
+  \draw[<-, acc1, thick] (1.75,0.25) -- (2.25,0.25);
+  \draw[<->, uwcharcoal] (2.32,-0.18) -- node[below=-1pt] {$h$} (3.38,-0.18);
+
+  % ---- K3CrF6 salt film ----
+  \fill[pattern=north east lines, pattern color=warnorange] (3.4,0) rectangle (3.6,3.4);
+  \draw[warnorange, thick] (3.4,0) -- (3.4,3.4);
+  \node[warnorange, font=\sffamily\bfseries\scriptsize, anchor=south, align=center]
+       at (3.6,3.42) {K$_3$CrF$_6$\\film};
+
+  % ---- double layer ----
+  \foreach \y in {0.25,0.75,...,3.3} \node[an] at (3.75,\y) {};
+  \foreach \y in {0.5,1.0,...,3.1} \node[cat] at (3.98,\y) {};
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, uwblue]
+       (3.6,-0.05) -- node[below=2pt, align=center, text=uwblue] {double layer\\$\sim$1\,nm} (4.1,-0.05);
+
+  % ---- bulk FLiNaK melt ----
+  \fill[uwcream!50] (4.1,0) rectangle (8.0,3.4);
+  \foreach \x/\y in {4.4/0.4,5.0/1.1,5.6/0.3,6.3/0.9,7.0/0.5,7.6/1.2,4.6/1.9,5.3/2.6,
+                     6.0/1.8,6.8/2.5,7.5/2.0,4.3/3.0,6.4/3.1,7.4/3.0}
+    \node[an] at (\x,\y) {};
+  \foreach \x/\y in {4.7/0.8,5.3/0.6,5.9/1.3,6.6/0.2,7.3/0.9,4.9/2.3,5.7/2.2,6.5/2.1,
+                     7.1/1.6,7.8/2.6,5.0/3.1,5.8/2.9,7.0/3.2}
+    \node[cat] at (\x,\y) {};
+  \node[crx] (c1) at (4.55,1.45) {Cr};
+  \node[crx] (c2) at (5.35,1.75) {Cr};
+  \draw[->, acc3, thick] (c1.east) -- ++(0.5,0.1);
+  \draw[->, acc3, thick] (c2.east) -- ++(0.7,0.15);
+  \node[acc3, font=\sffamily\bfseries\scriptsize, align=center, fill=uwcream, rounded corners=2pt, inner sep=1.5pt] at (6.85,1.4)
+       {Cr$^{2+}$/Cr$^{3+}$\\diffuse away};
+  \node[anchor=north east, font=\sffamily\bfseries\scriptsize, text=uwcharcoal, align=right]
+       at (7.95,3.95) {molten FLiNaK, 600\,\textdegree C\\[-1pt]{\mdseries LiF--NaF--KF}};
+  \draw[<->, uwcharcoal] (4.1,-0.18) -- node[below=-1pt] {mm of melt} (8.0,-0.18);
+
+  % legend
+  \node[cat] at (0.1,-1.35) {};
+  \node[font=\sffamily\tiny, anchor=west] at (0.2,-1.35) {Li$^+$, Na$^+$, K$^+$};
+  \node[an] at (1.75,-1.35) {};
+  \node[font=\sffamily\tiny, anchor=west] at (1.87,-1.35) {F$^-$};
+  \node[crx] at (2.55,-1.35) {};
+  \node[font=\sffamily\tiny, anchor=west] at (2.7,-1.35) {Cr ion};
+  \fill[acc3] (3.65,-1.35) circle (0.7mm);
+  \node[font=\sffamily\tiny, anchor=west] at (3.73,-1.35) {Cr in alloy};
+  \node[font=\sffamily\tiny\itshape, text=uwcharcoal2!70, anchor=east] at (8.0,-1.35) {not to scale};
+
+  % ---- question card ----
+  \node[draw=uwgold, line width=1.2pt, fill=uwgold!12, rounded corners=3pt,
+        text width=7.2cm, align=center, inner sep=4pt,
+        font=\sffamily\bfseries\footnotesize, text=uwcharcoal]
+       at (4.0,-2.55)
+       {What limits chromium loss: the double layer at the metal, or transport away from it?};
+\end{tikzpicture}
+\end{document}

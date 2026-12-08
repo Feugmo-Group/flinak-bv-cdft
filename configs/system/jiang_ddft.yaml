@@ -1,0 +1,70 @@
+# Jiang et al. (2014) DDFT Test System
+# Reference: J. Phys.: Condens. Matter 26, 284102
+
+system:
+  name: jiang_ddft
+  description: Binary symmetric electrolyte for DDFT validation
+  
+# Physical parameters (reduced units)
+reduced_units:
+  # Length: σ (ion diameter)
+  # Energy: kT
+  # Time: σ²/D (diffusion time)
+  sigma: 1.0
+  kT: 1.0
+  D: 1.0
+  
+# Electrolyte parameters
+electrolyte:
+  type: symmetric_binary      # z:z electrolyte
+  valence: 1
+  bulk_density: 0.125         # ρσ³
+  bjerrum_length: 1.834       # lB/σ (corresponds to 1:1 in water)
+  
+# Geometry
+geometry:
+  type: 1d_slab
+  length: 24.0                # σ
+  nx: 200
+  
+# Boundary conditions
+boundary:
+  type: dirichlet
+  # Various potentials studied in paper:
+  # ψ = ±4, ±10, ±20 kT/e
+  potential:
+    left: 10.0                # kT/e
+    right: -10.0              # kT/e
+    
+# Model variants to compare
+models:
+  pnp:
+    include_hard_sphere: false
+    include_msa: false
+    
+  mpnp:
+    include_hard_sphere: true
+    include_msa: false
+    
+  ddft:
+    include_hard_sphere: true
+    include_msa: true
+    
+# Characteristic scales (auto-computed)
+# kappa = sqrt(8π lB ρ) ≈ 2.4/σ
+# lambda_D = 1/kappa ≈ 0.42σ  
+# tau_RC = L λD / 2 ≈ 5τ_D
+
+# Time parameters for dynamics
+dynamics:
+  dt: 0.05
+  t_final: 20.0
+  
+# Reference paper
+reference:
+  authors: "Jiang, Gillespie, Bhattacharya, Bhattacharya"
+  title: "Time-dependent DFT for ion diffusion"
+  journal: "J. Phys.: Condens. Matter"
+  year: 2014
+  volume: 26
+  pages: 284102

@@ -1,0 +1,12 @@
+# Gummel solver settings (matches GummelSolver / SolverConfig)
+
+max_iterations: 500
+tolerance_potential: 1.0e-6
+tolerance_density: 1.0e-5
+verbose: true
+save_history: true
+history_interval: 5
+
+# Gummel under-relaxation
+lambda_potential: 0.2
+lambda_density: 1.0
