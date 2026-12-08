@@ -1,0 +1,59 @@
+{
+  "1.75": {
+    "k_fit_mol_cm2_s": 40941536.65779557,
+    "k_used_mol_cm2_s": 1.0,
+    "1": {
+      "i_mean_10ks_A_cm2": 4.559972587943494e-06,
+      "dealloyed_depth_mean_um": 0.0928233375981672,
+      "groove_depth_ratio_GB_over_grain": 1.0,
+      "theta_surface_mean": 1.5753595176077376e-11,
+      "mass_check_rel": 2.2171761049761803e-13
+    },
+    "12": {
+      "i_mean_10ks_A_cm2": 0.0002237539173366952,
+      "dealloyed_depth_mean_um": 3.6207665607791824,
+      "groove_depth_ratio_GB_over_grain": 1.1037201053226993,
+      "theta_surface_mean": 7.730153120006866e-10,
+      "mass_check_rel": 2.063340205807994e-05
+    },
+    "enhancement_12_over_1": 49.06913649619244
+  },
+  "2.10": {
+    "k_fit_mol_cm2_s": 19028449356134.645,
+    "k_used_mol_cm2_s": 1.0,
+    "1": {
+      "i_mean_10ks_A_cm2": 4.559972587943494e-06,
+      "dealloyed_depth_mean_um": 0.0928233375981672,
+      "groove_depth_ratio_GB_over_grain": 1.0,
+      "theta_surface_mean": 1.5753595176077376e-11,
+      "mass_check_rel": 2.2171761049761803e-13
+    },
+    "12": {
+      "i_mean_10ks_A_cm2": 0.0002237539173366952,
+      "dealloyed_depth_mean_um": 3.6207665607791824,
+      "groove_depth_ratio_GB_over_grain": 1.1037201053226993,
+      "theta_surface_mean": 7.730153120006866e-10,
+      "mass_check_rel": 2.063340205807994e-05
+    },
+    "enhancement_12_over_1": 49.06913649619244
+  },
+  "2.30": {
+    "k_fit_mol_cm2_s": 3.2947755374724076e+16,
+    "k_used_mol_cm2_s": 1.0,
+    "1": {
+      "i_mean_10ks_A_cm2": 4.559972587943494e-06,
+      "dealloyed_depth_mean_um": 0.0928233375981672,
+      "groove_depth_ratio_GB_over_grain": 1.0,
+      "theta_surface_mean": 1.5753595176077376e-11,
+      "mass_check_rel": 2.2171761049761803e-13
+    },
+    "12": {
+      "i_mean_10ks_A_cm2": 0.0002237539173366952,
+      "dealloyed_depth_mean_um": 3.6207665607791824,
+      "groove_depth_ratio_GB_over_grain": 1.1037201053226993,
+      "theta_surface_mean": 7.730153120006866e-10,
+      "mass_check_rel": 2.063340205807994e-05
+    },
+    "enhancement_12_over_1": 49.06913649619244
+  }
+}

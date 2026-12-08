@@ -1,0 +1,16 @@
+# source: Chan et al., J. Electrochem. Soc. 171, 081501 (2024), doi:10.1149/1945-7111/ad6037; SI Fig. S5 (SI p. 3); image MoltenFLiNaKSalt/papers/chan2024_morphological/supplements/SI_pages_300dpi/p-3.png (300 dpi render of SI.pdf page 3)
+# quantity: 1 ks segment means of the digitised Fig. S5 traces (+1.75 V replicate)
+# method: time-weighted mean over image columns; 0-1 s filled with the 1 s value. i_mean_signed from the blue linear trace (per-column median); abs_i_mean from the black log trace (per-column median). Q_end = cumulative integral of the signed trace
+# uncertainty: signed mean +/-3.3e-06 A/cm^2 (trace), abs mean +/-5 %
+# notes: current/charge are per cm^2 as plotted by the authors; the electrode area used for normalisation is not stated in the paper (see PROVENANCE.md)
+t_start_s,t_end_s,i_mean_signed_A_cm2,abs_i_mean_A_cm2,Q_end_C_cm2
+0,1000,1.3413e-04,1.2673e-04,0.1341
+1000,2000,-5.0826e-06,3.6145e-06,0.129
+2000,3000,-2.0425e-05,1.4859e-05,0.1086
+3000,4000,-3.9595e-05,3.7873e-05,0.06903
+4000,5000,-5.1862e-05,4.7920e-05,0.01717
+5000,6000,-4.4266e-05,4.9194e-05,-0.0271
+6000,7000,-5.5247e-05,4.8505e-05,-0.08235
+7000,8000,-6.4682e-05,5.6670e-05,-0.147
+8000,9000,-3.5691e-05,2.7418e-05,-0.1827
+9000,10000,-2.9641e-05,1.2401e-05,-0.2124

@@ -1,0 +1,25 @@
+# source: Chan, Romanovskaia, Romanovski, Sur, Hong, Hosemann, Scully, J. Electrochem. Soc. 170, 081502 (2023), doi:10.1149/1945-7111/ace8c0 (CC BY 4.0)
+# figure: Fig. 5e (Q_film and uniform K3CrF6 film thickness vs cycle) and Fig. 5f (limiting current i_L and boundary-layer thickness vs cycle), paper p.7, figures/Figure 5.jpg, right column
+# experiment: pure Cr, 10 CV cycles 0 -> 600 mV vs OCP at 10 mV/s, FLiNaK 600 C
+# columns: cycle; Q_film_C_cm2 (C/cm^2, left axis of 5e); film_thickness_um (um, right axis of 5e, read from the SAME marker as Q: it is the authors' conversion, not an independent datum); iL_mA_cm2 (mA/cm^2, black squares in 5f); delta_bl_um (um, red open circles in 5f)
+# method: marker centroid (largest blob after a binary opening that removes the dashed connectors) near each cycle tick
+# 5e x: linear; ticks 1@1497.5px, 2@1550.0px, 3@1602.0px, 4@1654.0px, 5@1706.0px, 6@1759.0px, 7@1811.0px, 8@1863.0px, 9@1914.5px, 10@1967.0px; max tick residual 0.52 px; 0.01917 unit/px
+# 5e left y (Q): linear; ticks 2.2@37.5px, 2@84.0px, 1.8@132.0px, 1.6@179.0px, 1.4@226.0px, 1.2@274.0px, 1@321.0px, 0.8@368.0px; max tick residual 0.49 px; 0.00423 unit/px
+# 5e right y (thickness): linear; ticks 24@42.0px, 20@129.0px, 18@173.0px, 16@216.5px, 14@260.0px, 12@304.0px, 10@347.5px, 8@391.5px; max tick residual 0.24 px; 0.04578 unit/px
+# 5f x (tick at cycle 3 hidden by a marker): linear; ticks 1@1499.0px, 2@1552.0px, 4@1660.0px, 5@1713.0px, 6@1766.0px, 7@1820.0px, 8@1873.0px, 9@1927.0px, 10@1980.0px; max tick residual 0.61 px; 0.0187 unit/px
+# 5f left y (iL): linear; ticks 100@478.5px, 90@517.0px, 80@556.0px, 70@595.0px, 60@634.0px, 50@672.5px, 40@712.0px, 30@750.0px, 20@789.5px, 10@828.0px, 0@867.0px; max tick residual 0.45 px; 0.2573 unit/px
+# 5f right y (delta): linear; ticks 100@478.5px, 90@517.0px, 80@556.0px, 70@595.0px, 60@634.0px, 50@672.0px, 40@712.0px, 30@750.0px, 20@790.0px, 10@828.0px; max tick residual 0.69 px; 0.2572 unit/px
+# uncertainty (1 px + tick residual): Q +/- 0.006 C/cm^2, thickness +/- 0.06 um, iL +/- 0.37 mA/cm^2, delta +/- 0.43 um
+# text values (paper L403-404): iL 74.9 -> 16.5 mA/cm^2 and delta 16.3 -> 73.9 um (cycle 1 -> 10)
+# notes: thickness uses Eq. 16 with rho(K3CrF6) = 2.66 g/cm3, M = 283.28 g/mol; it reproduces only with n = 1 (n = 2.5 would give ~9 um); delta from Eq. 17 with n = 2.5, D = 1e-5 cm2/s, C_sat = 5.06e-2 M
+cycle,Q_film_C_cm2,film_thickness_um,iL_mA_cm2,delta_bl_um
+1,0.889651,10.0289,74.8771,16.4646
+2,1.08567,12.1505,64.0701,19.1893
+3,1.3059,14.5341,45.2866,27.0717
+4,1.69148,18.7074,36.2676,34.4894
+5,2.05139,22.6029,22.5147,54.2878
+6,2.1051,23.1842,19.427,63.3278
+7,2.0472,22.5576,18.6551,65.8715
+8,2.098,23.1074,18.1405,67.3573
+9,2.06592,22.7602,18.1405,67.9785
+10,2.01324,22.19,16.5709,73.8585

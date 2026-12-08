@@ -1,0 +1,178 @@
+{
+  "closure": "pb",
+  "eps": 2.0,
+  "params": {
+    "d_log10_kCr": 0.0,
+    "log10_kNi": 21.22370061851396,
+    "alphaNi": 42.639112419475374,
+    "log10_Ds": -14.840012596883886,
+    "E_pzc": 1.8,
+    "log10_Dp": -7.117564025114677,
+    "E_crit": 1.8011890581059504,
+    "log10_hmin": -4.726550623789113,
+    "log10_csatNi": -2.6206868448491787,
+    "E0_Ni": 2.0891654217526945,
+    "log10_ic": -4.0,
+    "alphaNi_physical": 0.9500000000000001
+  },
+  "rms_fit_logQ_reduced": 0.3548052785354304,
+  "potentials": {
+    "1.75": {
+      "kind": "fit",
+      "rms_logQ_reduced": 0.33994826014740065,
+      "Q10ks_reduced": 1.1295123365369093,
+      "Q10ks_data": 2.1459,
+      "Q_I": 0.04167595417723768,
+      "Q_front": 1.0795894322510127,
+      "Q_Ni": 0.008246950108659019,
+      "front_depth_um": 1.0969760778710131,
+      "Q_cath": 0.0,
+      "Cr_depth_um": 1.1393232178013795,
+      "w_layer_um_data": 0.81,
+      "h_dissolved_um_data": 1.09,
+      "log10_Q10ks_se": 0.06829156540860484,
+      "log10_depth_se": 0.06874100452368284,
+      "w_layer_sd_um_data": 0.18
+    },
+    "1.9": {
+      "kind": "predict",
+      "rms_logQ_reduced": 0.718204487735588,
+      "Q10ks_reduced": 15.108594478787355,
+      "Q10ks_data": 41.418,
+      "Q_I": 0.04167595417723768,
+      "Q_front": 14.631911320488676,
+      "Q_Ni": 0.43500720412144034,
+      "front_depth_um": 14.86755632522179,
+      "Q_cath": 0.0,
+      "Cr_depth_um": 14.909903465152155,
+      "w_layer_um_data": 10.9,
+      "h_dissolved_um_data": 12.2,
+      "log10_Q10ks_se": 0.07616850464724012,
+      "log10_depth_se": 0.07679086095517108,
+      "w_layer_sd_um_data": 3.45
+    },
+    "2.1": {
+      "kind": "fit",
+      "rms_logQ_reduced": 0.3690646986315055,
+      "Q10ks_reduced": 69.41138702243026,
+      "Q10ks_data": 150.89,
+      "Q_I": 0.04167595417723768,
+      "Q_front": 14.632315901910157,
+      "Q_Ni": 54.737395166342864,
+      "front_depth_um": 14.867967422373777,
+      "Q_cath": 0.0,
+      "Cr_depth_um": 14.910314562304142,
+      "w_layer_um_data": 12.0,
+      "h_dissolved_um_data": 44.9,
+      "log10_Q10ks_se": 0.07826826700276122,
+      "log10_depth_se": 0.07679512910270746,
+      "w_layer_sd_um_data": 2.83
+    }
+  },
+  "uncertainty": {
+    "free": [
+      "log10_kNi",
+      "alphaNi",
+      "log10_Ds",
+      "log10_Dp",
+      "E_crit",
+      "log10_hmin",
+      "log10_csatNi",
+      "E0_Ni"
+    ],
+    "se": {
+      "log10_kNi": 0.0,
+      "alphaNi": 0.0,
+      "log10_Ds": 0.36253126169690975,
+      "log10_Dp": 0.15392495348547325,
+      "E_crit": 0.004979120232241335,
+      "log10_hmin": 0.21041755025894748,
+      "log10_csatNi": 0.8015146585690095,
+      "E0_Ni": 0.025456282439784157
+    },
+    "dof": 76,
+    "s2": 0.1604151552459303,
+    "corr": [
+      [
+        -Infinity,
+        Infinity,
+        Infinity,
+        -Infinity,
+        -Infinity,
+        -Infinity,
+        Infinity,
+        Infinity
+      ],
+      [
+        Infinity,
+        -Infinity,
+        Infinity,
+        Infinity,
+        -Infinity,
+        Infinity,
+        -Infinity,
+        -Infinity
+      ],
+      [
+        -Infinity,
+        Infinity,
+        1.0,
+        -0.004,
+        0.016,
+        0.207,
+        0.051,
+        0.054
+      ],
+      [
+        Infinity,
+        -Infinity,
+        -0.004,
+        1.0,
+        0.688,
+        0.054,
+        -0.153,
+        -0.142
+      ],
+      [
+        Infinity,
+        -Infinity,
+        0.016,
+        0.688,
+        1.0,
+        -0.564,
+        -0.095,
+        -0.081
+      ],
+      [
+        Infinity,
+        -Infinity,
+        0.207,
+        0.054,
+        -0.564,
+        1.0,
+        -0.079,
+        -0.088
+      ],
+      [
+        -Infinity,
+        Infinity,
+        0.051,
+        -0.153,
+        -0.095,
+        -0.079,
+        1.0,
+        0.949
+      ],
+      [
+        -Infinity,
+        Infinity,
+        0.054,
+        -0.142,
+        -0.081,
+        -0.088,
+        0.949,
+        1.0
+      ]
+    ]
+  }
+}

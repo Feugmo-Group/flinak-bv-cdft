@@ -1,0 +1,9 @@
+# source: Chan et al., J. Electrochem. Soc. 171, 081501 (2024), doi:10.1149/1945-7111/ad6037; transcribed from MoltenFLiNaKSalt/papers/chan2024_morphological/paper.txt, checked against paper.pdf
+# table: Table II (p. 12), after 10 ks potentiostatic hold
+# columns: E in V vs K+/K; h_dissolved = Faraday-law depth from the passed charge (Eq. 5-6; density and valences not stated); w = measured dealloyed-layer thickness (cross-section); lambda = ligament width (plan view); *_sd = the +/- printed by the authors
+# notes: the table title mentions 'Total Charge Consumed' but no charge column is printed. At 2.10 V h_dissolved (44.9 um) >> w (12.0 um). Text gives 44.5 um for 2.10 V (p. 9) and ~11 um for 1.90 V (p. 8)
+# uncertainty: exact transcription of printed values (no digitisation error); stated +/- are the authors' spreads
+E_V_vs_KK,h_dissolved_um,w_layer_um,w_layer_sd_um,lambda_ligament_um,lambda_ligament_sd_um
+1.75,1.09,0.81,0.18,0.29,0.08
+1.9,12.2,10.9,3.45,0.95,0.15
+2.1,44.9,12.0,2.83,8.99,1.37

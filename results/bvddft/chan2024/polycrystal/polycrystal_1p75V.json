@@ -1,0 +1,46 @@
+{
+  "1": {
+    "f_GB": 0.0,
+    "i_mean_10ks_A_cm2": 4.559972587951999e-06,
+    "enhancement_over_single_crystal": 1.0,
+    "enhancement_minus1_per_fGB": null,
+    "groove_depth_ratio_GB_over_grain": 1.0,
+    "dealloyed_depth_mean_um": 0.13544562687229653,
+    "mass_check_rel": 1.7835329780459828e-14,
+    "time_s": 33.68859505653381
+  },
+  "4": {
+    "f_GB": 0.1220703125,
+    "i_mean_10ks_A_cm2": 0.000139073194098493,
+    "enhancement_over_single_crystal": 30.498690817997733,
+    "enhancement_minus1_per_fGB": 241.65327518103743,
+    "groove_depth_ratio_GB_over_grain": 1.2836875433233226,
+    "dealloyed_depth_mean_um": 2.196233685903567,
+    "mass_check_rel": 1.458485993293906e-05,
+    "time_s": 105.87368631362915
+  },
+  "12": {
+    "f_GB": 0.2177734375,
+    "i_mean_10ks_A_cm2": 0.00022375232759460638,
+    "enhancement_over_single_crystal": 49.06878786635411,
+    "enhancement_minus1_per_fGB": 220.72842500065744,
+    "groove_depth_ratio_GB_over_grain": 1.1024943181570594,
+    "dealloyed_depth_mean_um": 3.663052370363795,
+    "mass_check_rel": 2.0633182260543514e-05,
+    "time_s": 109.64025902748108
+  },
+  "32": {
+    "f_GB": 0.369140625,
+    "i_mean_10ks_A_cm2": 0.00030566535003063127,
+    "enhancement_over_single_crystal": 67.03227796549396,
+    "enhancement_minus1_per_fGB": 178.88109163139106,
+    "groove_depth_ratio_GB_over_grain": 1.047990360503323,
+    "dealloyed_depth_mean_um": 5.477235560761545,
+    "mass_check_rel": 4.4068825455465685e-05,
+    "time_s": 105.12679505348206
+  },
+  "scaled_to_real_grain_size": {
+    "f_GB_real": 2.849002849002849e-06,
+    "enhancement_real": 1.0005096327396905
+  }
+}

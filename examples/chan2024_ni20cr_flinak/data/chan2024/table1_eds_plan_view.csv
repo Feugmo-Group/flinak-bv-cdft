@@ -1,0 +1,15 @@
+# source: Chan et al., J. Electrochem. Soc. 171, 081501 (2024), doi:10.1149/1945-7111/ad6037; transcribed from MoltenFLiNaKSalt/papers/chan2024_morphological/paper.txt, checked against paper.pdf
+# table: Table I (p. 8), plan-view EDS point analysis (wt%) after 10 ks holds
+# columns: point = EDS point number in Figs. 4b/6b/9b; E in V vs K+/K; Ni, Cr in wt%
+# notes: point 1 = ligament; point 2 = substrate/bare surface; point 3 = partly dealloyed grain (1.75 V) or grain boundary (1.90, 2.10 V) per the text. Authors: values are averaged estimates
+# uncertainty: exact transcription of printed values (no digitisation error); stated +/- are the authors' spreads
+point,E_V_vs_KK,Ni_wt_pct,Cr_wt_pct
+1,1.75,96.3,3.7
+2,1.75,83.8,16.2
+3,1.75,92.5,7.5
+1,1.9,100,0
+2,1.9,88.1,11.9
+3,1.9,97.7,2.3
+1,2.1,98.0,2.0
+2,2.1,79.8,20.2
+3,2.1,84.6,15.4

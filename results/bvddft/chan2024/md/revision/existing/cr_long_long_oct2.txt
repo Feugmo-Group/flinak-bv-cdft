@@ -1,0 +1,58 @@
+{
+ "center": "Cr",
+ "traj": "cr_long/long_oct2/prod.lammpstrj",
+ "frames": 9751,
+ "t_analysed_ps": 975.1,
+ "n_atoms": 624,
+ "n_M": 6,
+ "n_F": 318,
+ "box_A": 21.9939,
+ "conc_mol_per_L": 0.9364695585049866,
+ "g_peak_A": 2.0700000000000003,
+ "g_peak_height": 41.610825948260505,
+ "g_first_min_A": 2.29,
+ "cn_cut_A": 2.29,
+ "cn_mean": 6.0,
+ "cn_distribution": {
+  "6": 1.0
+ },
+ "cn_per_ion": [
+  6.0,
+  6.0,
+  6.0,
+  6.0,
+  6.0,
+  6.0
+ ],
+ "block_ps": 50.0,
+ "cn_block_sem": 0.0,
+ "cn_first_half": 6.0,
+ "cn_second_half": 6.0,
+ "d_MF_A": 2.0735697746276855,
+ "d_MF_std_A": 0.0356980636715889,
+ "q_M_mean": 0.4973278072676307,
+ "q_M_std": 0.016514878483753402,
+ "q_F_mean": -0.8836440337046542,
+ "bridging_F_fraction": 0.0,
+ "linked_metal_fraction": 0.0,
+ "angle_FMF_peaks_deg": [
+  83.0,
+  81.0,
+  85.0
+ ],
+ "sigma_complex_nm": 0.6807139549255371,
+ "exchange": {
+  "hyst_A": 0.3,
+  "exits": 0,
+  "entries": 0,
+  "bound_pair_time_ps": 35100.0,
+  "tau_exch_ps": null,
+  "tau_exch_lower_bound_ps": 975.1
+ },
+ "residence": {
+  "t_1_over_e_continuous_ps": null,
+  "t_1_over_e_intermittent_ps": null,
+  "C_continuous_at_tmax": 1.0,
+  "C_intermittent_at_tmax": 1.0
+ }
+}

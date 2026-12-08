@@ -1,0 +1,13 @@
+# source: Chan, Romanovskaia, Romanovski, Sur, Hong, Hosemann, Scully, J. Electrochem. Soc. 170, 081502 (2023), doi:10.1149/1945-7111/ace8c0 (CC BY 4.0)
+# figure: SI Figure S3b, supplements/SI_images/image3.png, right panel
+# columns: scan_rate_mV_s; iL_A_cm2 (black open squares, left axis; digitised); tau_s_marker (red circles, right axis; digitised); tau_s_label (value printed next to each circle in the figure)
+# x calibration: linear; ticks -2@734.5px, 0@806.5px, 2@878.5px, 4@950.5px, 6@1022.5px, 8@1095.5px, 10@1167.5px; max tick residual 0.46 px; 0.02771 unit/px
+# left y (iL): linear; ticks 0.45@20.0px, 0.4@65.5px, 0.35@111.0px, 0.3@156.5px, 0.25@201.5px, 0.2@247.0px, 0.15@292.0px, 0.1@338.0px, 0.05@383.0px; max tick residual 0.34 px; 0.001102 unit/px
+# right y (tau): linear; ticks 55000@35.5px, 50000@66.5px, 45000@97.5px, 40000@128.5px, 35000@158.5px, 30000@189.5px, 25000@220.5px, 20000@251.5px, 15000@282.5px, 10000@313.5px, 5000@344.0px, 0@375.0px, -5000@405.5px; max tick residual 0.47 px; 162.1 unit/px
+# uncertainty: iL +/- 0.0015 A/cm^2, tau +/- 238 s (1 px + tick residual)
+# WARNING: the tau values are the authors' Sand-equation transition times; with their stated inputs (n = 2.5, D = 1e-5 cm2/s, C_sat = 5.06e-5 mol/cm3) i_L*sqrt(tau) should be ~0.034 A s^0.5/cm2, but these numbers give ~15 A s^0.5/cm2 (tau is ~1e5x too long; see MoltenFLiNaKSalt/analysis/chan2023_cr.md sec. 5). Do not use tau as model input
+scan_rate_mV_s,iL_A_cm2,tau_s_marker,tau_s_label
+0.5,0.406074,1413.48,1377
+1,0.156993,9306.65,9211
+2.5,0.105744,20250.4,20207
+10,0.0660671,52434.5,52441

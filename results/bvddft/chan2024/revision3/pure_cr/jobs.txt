@@ -1,0 +1,17 @@
+--closure pb --eps 2 --form frumkin --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure fmt --eps 2 --form frumkin --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure ddft --eps 2 --form frumkin --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure ddft --eps 5 --form frumkin --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure ddft --eps 2 --form frumkin --fix-epzc 1.1 --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure ddft --eps 5 --form frumkin --fix-epzc 1.1 --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure pb --eps 2 --complex --ligand --form frumkin --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure fmt --eps 2 --complex --ligand --form frumkin --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure fmt --eps 5 --complex --ligand --form frumkin --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure ddft --eps 2 --complex --ligand --form frumkin --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure ddft --eps 5 --complex --ligand --form frumkin --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure ddft --eps 2 --complex --ligand --form frumkin --no-ts --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure ddft --eps 5 --complex --ligand --form frumkin --no-ts --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_ddft_eps2_contact_complex_lumped3_concentration_good.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure none --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_none_lumped3_concentration_fitRs_fromA.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr --tag-suffix _unc
+--closure none --mech lumped2 --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure none --mech lumped2 --fit-rs --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr
+--closure none --ilim 1.0 --x0-from results/bvddft/chan2024/pure_cr_lsv/fit_none_lumped3_concentration_fitRs_fromA.json --maxiter 80 --out results/bvddft/chan2024/revision3/pure_cr

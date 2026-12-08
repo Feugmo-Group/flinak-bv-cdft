@@ -1,0 +1,9 @@
+# source: Chan et al., J. Electrochem. Soc. 171, 081501 (2024), doi:10.1149/1945-7111/ad6037; transcribed from MoltenFLiNaKSalt/papers/chan2024_morphological/paper.txt, checked against paper.pdf
+# table: Table III (p. 12), ligament width vs time at +1.90 V vs K+/K (one sample, sequential holds, plan view)
+# notes: 10 ks value (1.08 um) differs from Table II (0.95 um, different sample). Fig. 11 slope d log(lambda)/d log(t) = 0.41 +/- 0.14
+# uncertainty: exact transcription of printed values (no digitisation error); stated +/- are the authors' spreads
+t_s,lambda_ligament_um,lambda_ligament_sd_um
+1000,0.43,0.11
+3000,0.65,0.12
+5000,0.84,0.14
+10000,1.08,0.26

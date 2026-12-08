@@ -1,0 +1,178 @@
+{
+  "closure": "ddft",
+  "eps": 5.0,
+  "params": {
+    "d_log10_kCr": 0.0,
+    "log10_kNi": 8518.028232456987,
+    "alphaNi": -10.91097308135945,
+    "log10_Ds": -14.862304800876325,
+    "E_pzc": 1.8,
+    "log10_Dp": -6.543349610061509,
+    "E_crit": 1.8107206325865188,
+    "log10_hmin": -4.525492483922828,
+    "log10_csatNi": -2.866331054352255,
+    "E0_Ni": 2.0099773897453956,
+    "log10_ic": -4.0,
+    "alphaNi_physical": 0.05
+  },
+  "rms_fit_logQ_reduced": 0.4343578252531627,
+  "potentials": {
+    "1.75": {
+      "kind": "fit",
+      "rms_logQ_reduced": 0.3863139742865081,
+      "Q10ks_reduced": 1.3756175128505108,
+      "Q10ks_data": 2.1459,
+      "Q_I": 0.040619956113996984,
+      "Q_front": 1.2673968648909018,
+      "Q_Ni": 0.06760069184561196,
+      "front_depth_um": 1.2878081244785502,
+      "Q_cath": 0.0,
+      "Cr_depth_um": 1.3290822596359466,
+      "w_layer_um_data": 0.81,
+      "h_dissolved_um_data": 1.09,
+      "log10_Q10ks_se": NaN,
+      "log10_depth_se": NaN,
+      "w_layer_sd_um_data": 0.18
+    },
+    "1.9": {
+      "kind": "predict",
+      "rms_logQ_reduced": 0.9817153383616847,
+      "Q10ks_reduced": 31.75490389374764,
+      "Q10ks_data": 41.418,
+      "Q_I": 0.040619956113996984,
+      "Q_front": 28.342930193489803,
+      "Q_Ni": 3.3713537441438413,
+      "front_depth_um": 28.79938935137459,
+      "Q_cath": 0.0,
+      "Cr_depth_um": 28.840663486531987,
+      "w_layer_um_data": 10.9,
+      "h_dissolved_um_data": 12.2,
+      "log10_Q10ks_se": NaN,
+      "log10_depth_se": NaN,
+      "w_layer_sd_um_data": 3.45
+    },
+    "2.1": {
+      "kind": "fit",
+      "rms_logQ_reduced": 0.4775928747251965,
+      "Q10ks_reduced": 109.19587250426865,
+      "Q10ks_data": 150.89,
+      "Q_I": 0.040619956113996984,
+      "Q_front": 28.34514374235181,
+      "Q_Ni": 80.81010880580284,
+      "front_depth_um": 28.801638549149484,
+      "Q_cath": 0.0,
+      "Cr_depth_um": 28.84291268430688,
+      "w_layer_um_data": 12.0,
+      "h_dissolved_um_data": 44.9,
+      "log10_Q10ks_se": NaN,
+      "log10_depth_se": NaN,
+      "w_layer_sd_um_data": 2.83
+    }
+  },
+  "uncertainty": {
+    "free": [
+      "log10_kNi",
+      "alphaNi",
+      "log10_Ds",
+      "log10_Dp",
+      "E_crit",
+      "log10_hmin",
+      "log10_csatNi",
+      "E0_Ni"
+    ],
+    "se": {
+      "log10_kNi": NaN,
+      "alphaNi": NaN,
+      "log10_Ds": NaN,
+      "log10_Dp": NaN,
+      "E_crit": NaN,
+      "log10_hmin": NaN,
+      "log10_csatNi": NaN,
+      "E0_Ni": NaN
+    },
+    "dof": 76,
+    "s2": 0.27287607323166413,
+    "corr": [
+      [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ],
+      [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN
+      ]
+    ]
+  }
+}

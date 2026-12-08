@@ -1,0 +1,9 @@
+# source: Chan et al., J. Electrochem. Soc. 171, 081501 (2024), doi:10.1149/1945-7111/ad6037, Supplementary Material; transcribed from MoltenFLiNaKSalt/papers/chan2024_morphological/supplements/SI.txt, checked against MoltenFLiNaKSalt/papers/chan2024_morphological/supplements/SI_pages_300dpi/p-7.png and p-8.png
+# table: Table S1 (SI p. 7), ICP-MS of bulk FLiNaK (ppm by mass) as prepared and after 10 ks holds of Ni20Cr at 600 C
+# notes: 30 g salt per test (V ~15 cm^3). Salt holds only a few % of the passed charge (see PROVENANCE.md); use ratios rather than absolute values
+# uncertainty: exact transcription of printed values (no digitisation error); stated +/- are the authors' spreads
+condition,E_V_vs_KK,Cr_ppm,Ni_ppm
+as_prepared,,0.67,2.42
+hold_10ks,1.75,1.36,2.59
+hold_10ks,1.9,2.06,40.8
+hold_10ks,2.1,21.1,104

@@ -1,0 +1,20 @@
+# source_paper: Doniger, Couet & Sridharan, J. Electrochem. Soc. 169, 071502 (2022), doi:10.1149/1945-7111/ac7a66
+# conditions: T = 700 C (NOT 600 C); FLiNaK 46.5-11.5-42 mol% (Materion), baked 250 C/24 h, NOT purified; Ni crucible and Ni thermocouple sheath in contact with the salt; 0.5 mm wires, area 0.07-0.21 cm^2 (post-test, not per test); sweep 0.166 mV/s (Cr: 1 mV/s after 5 min); iR-corrected by the authors with Rs = 1.3 Ohm
+# potential_convention: V vs K/K+ as defined by Doniger (Mo-wire dynamic reference, zero-current intercept of the extrapolated K reduction branch). NOT Chan's pseudo-K+/K. Absolute potentials must not be transferred to the 600 C Chan frame; use only slopes and potential differences.
+# method: typed from the printed tables (paper.txt cross-checked against the 300 dpi page renders); printed columns exactly as printed
+# table: Table I (p-04), composition of the FLiNaK used (major elements ICP-OES, traces ICP-MS), ug/g
+# columns: element; conc_ug_g, conc_sd_ug_g [ug/g] as printed
+# notes: the Li and K entries look swapped (expected Li ~78000, K ~398000 ug/g for 46.5-11.5-42 mol% LiF-NaF-KF); kept as printed.
+element,conc_ug_g,conc_sd_ug_g
+Li,405000,6000
+K,75000,3000
+Na,69000,3000
+Fe,78,5
+S,54,3
+P,9.9,0.7
+Ca,9,18
+Al,8.7,0.5
+Ni,4,0.2
+Cr,2.7,0.2
+Mo,0.7,0.1
+Mn,0.7,0

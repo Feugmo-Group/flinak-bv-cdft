@@ -1,0 +1,178 @@
+{
+  "closure": "ddft",
+  "eps": 2.0,
+  "params": {
+    "d_log10_kCr": 0.0,
+    "log10_kNi": -24.0,
+    "alphaNi": -7.661208767471211e-15,
+    "log10_Ds": -14.824430719477029,
+    "E_pzc": 1.8,
+    "log10_Dp": -6.41032979784575,
+    "E_crit": 1.812100275531211,
+    "log10_hmin": -4.419168360436076,
+    "log10_csatNi": -3.0,
+    "E0_Ni": 2.01,
+    "log10_ic": -4.0,
+    "alphaNi_physical": 0.15728262981990293
+  },
+  "rms_fit_logQ_reduced": 0.418692193032365,
+  "potentials": {
+    "1.75": {
+      "kind": "fit",
+      "rms_logQ_reduced": 0.31035637433808516,
+      "Q10ks_reduced": 1.3925684377849565,
+      "Q10ks_data": 2.1459,
+      "Q_I": 0.042430337920401406,
+      "Q_front": 1.3501380998645551,
+      "Q_Ni": 1.0649961147210916e-19,
+      "front_depth_um": 1.3718818961440908,
+      "Q_cath": 0.0,
+      "Cr_depth_um": 1.414995569068449,
+      "w_layer_um_data": 0.81,
+      "h_dissolved_um_data": 1.09,
+      "log10_Q10ks_se": 0.07989943776692046,
+      "log10_depth_se": 0.07989943776692043,
+      "w_layer_sd_um_data": 0.18
+    },
+    "1.9": {
+      "kind": "predict",
+      "rms_logQ_reduced": 0.9938586663115114,
+      "Q10ks_reduced": 33.073674493098494,
+      "Q10ks_data": 41.418,
+      "Q_I": 0.042430337920401406,
+      "Q_front": 33.03124415517809,
+      "Q_Ni": 6.6666041749545e-18,
+      "front_depth_um": 33.5632079919455,
+      "Q_cath": 0.0,
+      "Cr_depth_um": 33.60632166486985,
+      "w_layer_um_data": 10.9,
+      "h_dissolved_um_data": 12.2,
+      "log10_Q10ks_se": 0.06569368594470518,
+      "log10_depth_se": 0.06569368594470518,
+      "w_layer_sd_um_data": 3.45
+    },
+    "2.1": {
+      "kind": "fit",
+      "rms_logQ_reduced": 0.5042670184735669,
+      "Q10ks_reduced": 33.076656304649866,
+      "Q10ks_data": 150.89,
+      "Q_I": 0.042430337920401406,
+      "Q_front": 33.03422596672945,
+      "Q_Ni": 1.1063333616143251e-14,
+      "front_depth_um": 33.566237825179165,
+      "Q_cath": 0.0,
+      "Cr_depth_um": 33.60935149810352,
+      "w_layer_um_data": 12.0,
+      "h_dissolved_um_data": 44.9,
+      "log10_Q10ks_se": 0.06569987903314964,
+      "log10_depth_se": 0.06569987903314967,
+      "w_layer_sd_um_data": 2.83
+    }
+  },
+  "uncertainty": {
+    "free": [
+      "log10_kNi",
+      "alphaNi",
+      "log10_Ds",
+      "log10_Dp",
+      "E_crit",
+      "log10_hmin",
+      "log10_csatNi",
+      "E0_Ni"
+    ],
+    "se": {
+      "log10_kNi": 0.0,
+      "alphaNi": 0.0,
+      "log10_Ds": 0.4480556511865752,
+      "log10_Dp": 0.13157483627082708,
+      "E_crit": 0.004232811318259461,
+      "log10_hmin": 0.22613483957168987,
+      "log10_csatNi": 2.3149989580580173e-33,
+      "E0_Ni": 0.05296961358745312
+    },
+    "dof": 76,
+    "s2": 0.28057799636040964,
+    "corr": [
+      [
+        -Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        -Infinity,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      [
+        Infinity,
+        -Infinity,
+        -Infinity,
+        -Infinity,
+        Infinity,
+        -Infinity,
+        -Infinity,
+        Infinity
+      ],
+      [
+        Infinity,
+        Infinity,
+        1.0,
+        0.081,
+        0.126,
+        0.18,
+        0.542,
+        0.0
+      ],
+      [
+        -Infinity,
+        Infinity,
+        0.081,
+        1.0,
+        0.312,
+        0.476,
+        0.719,
+        0.0
+      ],
+      [
+        Infinity,
+        Infinity,
+        0.126,
+        0.312,
+        1.0,
+        -0.507,
+        -0.112,
+        0.0
+      ],
+      [
+        -Infinity,
+        Infinity,
+        0.18,
+        0.476,
+        -0.507,
+        1.0,
+        0.843,
+        0.0
+      ],
+      [
+        -Infinity,
+        Infinity,
+        0.542,
+        0.719,
+        -0.112,
+        0.843,
+        1.0,
+        0.0
+      ],
+      [
+        -Infinity,
+        -Infinity,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  }
+}

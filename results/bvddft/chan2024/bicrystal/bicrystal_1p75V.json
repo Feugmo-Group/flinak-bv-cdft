@@ -1,0 +1,38 @@
+{
+  "1": {
+    "depletion_depth_gb_um": 0.08708636667808407,
+    "depletion_depth_grain_um": 0.08708636667808407,
+    "surface_rate_gb_over_grain": 1.0,
+    "mean_current_10ks_A_cm2": 4.5355142445224495e-06,
+    "mass_check_rel": 4.3836051331150464e-14,
+    "time_s": 5.423753023147583
+  },
+  "100": {
+    "depletion_depth_gb_um": 0.49094110566442534,
+    "depletion_depth_grain_um": 0.08708636667808489,
+    "surface_rate_gb_over_grain": 19.517829268056254,
+    "mean_current_10ks_A_cm2": 6.47635622940907e-06,
+    "mass_check_rel": 1.5603842826121513e-12,
+    "time_s": 7.401097774505615
+  },
+  "1000": {
+    "depletion_depth_gb_um": 1.5262232685544828,
+    "depletion_depth_grain_um": 0.08708636667808421,
+    "surface_rate_gb_over_grain": 66.22450829828077,
+    "mean_current_10ks_A_cm2": 1.1737826620702114e-05,
+    "mass_check_rel": 1.1778365366116912e-12,
+    "time_s": 8.369378328323364
+  },
+  "10000": {
+    "depletion_depth_gb_um": 4.818653215496154,
+    "depletion_depth_grain_um": 0.08708636667808455,
+    "surface_rate_gb_over_grain": 214.22159158766647,
+    "mean_current_10ks_A_cm2": 2.8506518952845307e-05,
+    "mass_check_rel": 1.2829324527156666e-10,
+    "time_s": 10.85264277458191
+  },
+  "data": {
+    "dealloyed_layer_1p75V_um": 0.81,
+    "grain_size_um": 351
+  }
+}

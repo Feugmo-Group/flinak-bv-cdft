@@ -1,0 +1,11 @@
+# source_paper: Chan et al., npj Materials Degradation 9, 135 (2025), doi:10.1038/s41529-025-00678-4
+# system: Ni-20Cr (wt%) cold-worked (CW = % cross-section reduction by rolling), molten FLiNaK (46.5-11.5-42 mol%, unpurified), T = 600 C
+# potential_convention: V vs K+/K, Chan/Scully dynamic reference (Pt CV every 1 ks); drift <= +-50 mV over 10 ks (paper Fig. S2)
+# method: typed by hand from the printed table in paper.pdf, checked against a 300 dpi render; values exactly as printed (+- values are the paper's standard deviations)
+# table: Table 5 (paper p. 12), dislocation density and lattice parameter from XRD of the as-CW material
+# columns: cold_work_pct [%]; rho_cm2 = dislocation density [cm^-2]; rho_sd_cm2 [cm^-2]; a_nm = lattice parameter of Ni20Cr [nm]
+# notes: rho = 1/D^2 from XRD peak broadening. Post-dealloying rho is 'reduced by a factor of 2' (Table S6, SI not available). Burgers vector used by the paper: b = 2.51e-8 cm.
+cold_work_pct,rho_cm2,rho_sd_cm2,a_nm
+10,4.54e+11,2.75e+11,0.3543
+30,4.95e+11,2.57e+11,0.3554
+50,7.49e+11,5.98e+11,0.3555

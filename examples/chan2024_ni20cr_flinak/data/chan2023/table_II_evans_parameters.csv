@@ -1,0 +1,15 @@
+# source: Chan, Romanovskaia, Romanovski, Sur, Hong, Hosemann, Scully, J. Electrochem. Soc. 170, 081502 (2023), doi:10.1149/1945-7111/ace8c0 (CC BY 4.0)
+# table: Table II, paper p.13: parameters used for the Evans diagrams (Figs 14-15). CrF3- = Cr(II), CrF6(3-) = Cr(III)
+# columns: reaction; conc_CrF3m_M; conc_CrF6_M; conc_HF_M_as_printed; conc_HF_ppm_as_printed; E_Nernst_V_F2F; E_Nernst_V_K (= E_V_F2F + 4.681, derived); i0_A_cm2; iL_A_cm2
+# footnote: [F-] = 49.3 M (stoichiometric); D(HF) = D(CrF6 3-) = 1e-5 cm2/s (assumed); boundary layer 10 um for all reactions
+# i0 = 1e-4 A/cm2 is printed once in a merged cell spanning the whole i0 column (render of p.13); the Cr/Cr(II) row therefore also has 1e-4 by that reading. iL 4.88e-2 is one merged cell shared by the 'bulk saturated' and 'salt film' Cr(III)/Cr(II) rows
+# FLAG (not corrected): the HF molarity labels are scrambled as printed: '5e-4 M or 10 ppm', '5e-2 M or 100 ppm', '5e-3 M or 1000 ppm'. The iL column (9.65e-4, 9.65e-3, 9.65e-2 A/cm2 = F*D*c/delta with c = 1e-3, 1e-2, 1e-1 M) and the 173 mV/decade Nernst steps correspond to 10x steps in concentration, i.e. 10/100/1000 ppm ~ 1e-3/1e-2/1e-1 M
+# FLAG: the cathodic Cr(III)/Cr(II) limiting currents drawn in Fig. 14b (~1e-2 and ~0.49 A/cm2, fig14_evans_model.csv) are ~10x the iL printed here (9.65e-4, 4.88e-2); the HF values in Fig. 14a match
+reaction,conc_CrF3m_M,conc_CrF6_M,conc_HF_M_as_printed,conc_HF_ppm_as_printed,E_Nernst_V_F2F,E_Nernst_V_K,i0_A_cm2,iL_A_cm2
+Cr(s) + 3F- <-> CrF3- + 2e-,0.001,,,,-4.254,0.427,0.0001,0.0479
+CrF3- + 3F- <-> CrF6(3-) + e- [unpurified],0.001,0.001,,,-3.668,1.013,0.0001,0.000965
+CrF3- + 3F- <-> CrF6(3-) + e- [bulk saturated],0.0044,0.0506,,,-3.484,1.197,0.0001,0.0488
+CrF3- + 3F- <-> CrF6(3-) + e- [salt film],1e-06,0.0506,,,-2.853,1.828,0.0001,0.0488
+HF + e- <-> 1/2 H2 + F-,,,0.0005,10,-3.452,1.229,0.0001,0.000965
+HF + e- <-> 1/2 H2 + F-,,,0.05,100,-3.279,1.402,0.0001,0.00965
+HF + e- <-> 1/2 H2 + F-,,,0.005,1000,-3.106,1.575,0.0001,0.0965

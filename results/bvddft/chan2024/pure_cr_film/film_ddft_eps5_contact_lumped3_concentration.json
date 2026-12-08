@@ -1,0 +1,37 @@
+{
+  "tag": "ddft_eps5_contact_lumped3_concentration",
+  "film": {
+    "log10_kp": -0.7972329467927391,
+    "log10_Df": -4.040575052384321,
+    "porosity": 0.5
+  },
+  "rms_fit_1.20V": 0.1468861796284277,
+  "predictions": {
+    "+1.20 V (fit)": {
+      "rms_decades": 0.1468861796284277,
+      "film_onset_s": 2.52032,
+      "Q_model_C_cm2": 55.95590561474451,
+      "Q_data_C_cm2": 57.67185535969
+    },
+    "+0.95 V (predict)": {
+      "rms_decades": 0.9907397812283032,
+      "film_onset_s": 2.99199,
+      "Q_model_C_cm2": 31.703968588851005,
+      "Q_data_C_cm2": 3.5052317048014485
+    },
+    "+1.80 V (predict)": {
+      "rms_decades": 0.8128801986187979,
+      "film_onset_s": 1.03219,
+      "Q_model_C_cm2": 58.11629439194711,
+      "Q_data_C_cm2": 72.63273447264001
+    },
+    "LSV": {
+      "peak_E_V": 0.9588153255425709,
+      "peak_i": 0.22682339909516652,
+      "i_at_1.4V": 0.04576856736141908,
+      "data_peak_E_V": 1.004,
+      "data_peak_i": 0.0789,
+      "data_i_at_1.4V": 0.158
+    }
+  }
+}

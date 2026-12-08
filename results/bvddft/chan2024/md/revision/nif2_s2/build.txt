@@ -1,0 +1,1 @@
+1206 atoms in a 27.32 A box; {'Li': 279, 'Na': 69, 'K': 252}, 2 NiF2, 0.163 mol/L

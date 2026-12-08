@@ -2,7 +2,7 @@
 
 Code, scripts and figure sources for the paper "Butler–Volmer Classical Density Functional Theory of Chromium Dissolution and Ni20Cr Dealloying in Molten FLiNaK" (C. G. Tetsassi Feugmo, University of Waterloo).
 
-This repository holds code only. The data (digitized curves, double-layer tables, fit results, MD analysis) are in a separate Zenodo deposit: ZENODO_DOI_TO_BE_ADDED. The manuscript is not part of this repository.
+This repository holds the code and the data of the paper: the digitized curves, the double-layer tables, the fit results and the MD analysis results. The manuscript is not part of this repository.
 
 ## Layout
 
@@ -22,16 +22,15 @@ Python 3.10 or newer. JAX runs in 64-bit mode (the scripts set this).
 pip install -e ".[cpu]"        # or ".[gpu]" for CUDA 12
 ```
 
-## Get the data
+## Data
 
-Download the Zenodo archive and unzip it at the repository root. The paths inside the archive match this repository, so no script needs editing:
+| path | content |
+|---|---|
+| `examples/chan2024_ni20cr_flinak/data/` | curves and tables digitized from open-access papers (Chan et al. 2023, 2024, 2025; Doniger et al. 2022) as CSV, with the digitization scripts and a `PROVENANCE.md` per paper (figure, axis calibration, number of points) |
+| `results/bvddft/chan2024/` | saved calculations: double-layer tables (`inner/`, `revision3/inner/`), fitted parameters with standard errors and fitted curves for pure Cr and Ni20Cr (`pure_cr_lsv/`, `ni20cr/`, `revision3/`), polarization results, background profiles, EDL charging, and the ReaxFF analysis results (`md/`) |
+| `results/bvddft/p23_jax_cd/` | differential-capacitance results |
 
-```bash
-unzip flinak-bv-cdft-data.zip
-cp -r flinak-bv-cdft-data/. . && rm -r flinak-bv-cdft-data
-```
-
-This creates `examples/chan2024_ni20cr_flinak/data/` (digitized curves with `PROVENANCE.md`) and `results/bvddft/` (saved calculations). With the saved results in place, every figure can be redrawn without rerunning the calculations. The scripts in `examples/chan2024_ni20cr_flinak/` that fit or compute (rows marked "recompute" below) rewrite the files in `results/`.
+Every figure can be redrawn from these files without rerunning the calculations. The scripts that fit or compute (rows marked "recompute" below) rewrite the files in `results/`. MD trajectories, LAMMPS logs and the ReaxFF parameter file are not stored.
 
 ## Reproduce the figures and tables
 
@@ -64,11 +63,11 @@ Each script starts with a docstring that states its inputs and outputs. The `*.s
 
 ## Molecular dynamics
 
-`md/` holds the LAMMPS inputs (`in.mf_anneal` for the anneal-and-quench runs of the revision), the cell builders (`make_flinak_mfx.py`, `make_interface.py`) and the analysis (`analyze_mf.py`, `analyze_cr.py`, `analyze_interface.py`). The ReaxFF parameter file of Arkoub et al. (2024) belongs to its authors and is not distributed here; obtain it from them and place it in the run folder as `ffield_NiCr-FLiNaK.ff`. Trajectories are not stored; the saved analysis results are in the Zenodo archive.
+`md/` holds the LAMMPS inputs (`in.mf_anneal` for the anneal-and-quench runs of the revision), the cell builders (`make_flinak_mfx.py`, `make_interface.py`) and the analysis (`analyze_mf.py`, `analyze_cr.py`, `analyze_interface.py`). The ReaxFF parameter file of Arkoub et al. (2024) belongs to its authors and is not distributed here; obtain it from them and place it in the run folder as `ffield_NiCr-FLiNaK.ff`. Trajectories are not stored; the saved analysis results are in `results/bvddft/chan2024/md/`.
 
 ## Digitized data
 
-All experimental curves come from open-access papers (Chan et al. 2023, 2024, 2025; Doniger et al. 2022). `examples/chan2024_ni20cr_flinak/data/*/digitize_*.py` are the digitization scripts, and each folder's `PROVENANCE.md` (in the Zenodo archive) states the figure, the axis calibration and the number of points.
+All experimental curves come from open-access papers (Chan et al. 2023, 2024, 2025; Doniger et al. 2022). `examples/chan2024_ni20cr_flinak/data/*/digitize_*.py` are the digitization scripts, and each folder's `PROVENANCE.md` states the figure, the axis calibration and the number of points.
 
 ## License
 

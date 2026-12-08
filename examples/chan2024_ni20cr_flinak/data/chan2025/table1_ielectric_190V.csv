@@ -1,0 +1,14 @@
+# source_paper: Chan et al., npj Materials Degradation 9, 135 (2025), doi:10.1038/s41529-025-00678-4
+# system: Ni-20Cr (wt%) cold-worked (CW = % cross-section reduction by rolling), molten FLiNaK (46.5-11.5-42 mol%, unpurified), T = 600 C
+# potential_convention: V vs K+/K, Chan/Scully dynamic reference (Pt CV every 1 ks); drift <= +-50 mV over 10 ks (paper Fig. S2)
+# method: typed by hand from the printed table in paper.pdf, checked against a 300 dpi render; values exactly as printed (+- values are the paper's standard deviations)
+# table: Table 1 (paper p. 6), i_electric at +1.90 V vs K+/K in molten FLiNaK, 600 C
+# columns: sample; i_electric_A_cm2 [A/cm^2]; ratio_to_pure_Ni [-] (i_electric / i_electric of pure Ni, as printed); cited_ref = superscript reference printed next to the value (34 = Mills et al. 2025, 58 = Chan et al. 2024); blank = this work
+# notes: time window / averaging behind these values is not stated. The CW values agree with the digitised Fig. 7 current at the first point (t ~ 1 s): 1.42e-3, 4.11e-3, 3.24e-3 A/cm^2 for 10/30/50 % CW (fig7*_it_*.csv), so Table 1 appears to report the initial current, not a hold average. The 0 % CW value is taken from ref. 34 (Mills 2025), not from Chan 2024, and not measured in this paper.
+sample,i_electric_A_cm2,ratio_to_pure_Ni,cited_ref
+pure Ni,0.000119,1,34
+pure Cr,0.025,210,58
+Ni20Cr 0% CW,0.00144,12.1,34
+Ni20Cr 10% CW,0.00148,12.4,
+Ni20Cr 30% CW,0.00415,34.9,
+Ni20Cr 50% CW,0.00324,27.2,

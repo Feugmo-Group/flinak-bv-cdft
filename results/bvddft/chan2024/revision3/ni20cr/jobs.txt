@@ -1,0 +1,222 @@
+--closure none --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure none --csat 2e-5 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure none --ni-from-pure --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure none --cathodic --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure none --ni-from-pure --csat 2e-5 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure none --csat 2e-5 --cathodic --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.6 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --epzc 0.6 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 0.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 0.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 0.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 0.8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --epzc 0.8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.0 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.0 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.0 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.0 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.0 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.0 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.0 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.0 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --epzc 1.0 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.1 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.1 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.1 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.1 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.1 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.1 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.1 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.1 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --epzc 1.1 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.2 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.2 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.2 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.2 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.2 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.2 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.2 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.2 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --epzc 1.2 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.4 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.4 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.4 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.4 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.4 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.4 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.4 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.4 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --epzc 1.4 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.6 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.6 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --epzc 1.6 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --epzc 1.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure pb --eps 2 --epzc 1.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-8 --tag-suffix _k-8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-12 --tag-suffix _k-12 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-16 --tag-suffix _k-16 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-20 --tag-suffix _k-20 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 5 --complex --ligand --epzc 1.8 --form frumkin --x0 log10_kNi=-24 --tag-suffix _k-24 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --epzc 1.8 --no-full --out results/bvddft/chan2024/revision3/ni20cr
+--closure ddft --eps 2 --complex --epzc 1.8 --no-full --out results/bvddft/chan2024/revision3/ni20cr

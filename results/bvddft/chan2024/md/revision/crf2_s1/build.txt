@@ -1,0 +1,1 @@
+1206 atoms in a 27.31 A box; {'Li': 279, 'Na': 69, 'K': 252}, 2 CrF2, 0.163 mol/L

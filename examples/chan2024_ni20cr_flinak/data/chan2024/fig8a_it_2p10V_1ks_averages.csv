@@ -1,0 +1,16 @@
+# source: Chan et al., J. Electrochem. Soc. 171, 081501 (2024), doi:10.1149/1945-7111/ad6037; Fig. 8a (p. 10); image MoltenFLiNaKSalt/papers/chan2024_morphological/figures/Figure 8.jpg
+# quantity: 1 ks segment means of the digitised i(t) at E = +2.10 V vs K+/K, and cumulative charge
+# method: time-weighted mean over image columns (each column spans dt = t(x+1/2)-t(x-1/2)); 0-1 s filled with i(1 s). i_mean_median uses the per-column median trace; i_mean_upper uses the per-column upper envelope (upper bound where the trace is a noisy band). Q_end = cumulative integral of the median trace.
+# uncertainty: segment means inherit the +/-0.037 decade trace error (~9 %); segments containing a 1 ks interruption edge also carry the EIS/CV artefacts
+# notes: current/charge are per cm^2 as plotted by the authors; the electrode area used for normalisation is not stated in the paper (see PROVENANCE.md)
+t_start_s,t_end_s,i_mean_median_A_cm2,i_mean_upper_A_cm2,Q_end_C_cm2
+0,1000,5.9035e-02,6.3051e-02,59.04
+1000,2000,2.1508e-02,2.5016e-02,80.54
+2000,3000,2.5880e-02,3.0016e-02,106.4
+3000,4000,9.6612e-03,1.2767e-02,116.1
+4000,5000,7.9233e-03,9.0213e-03,124
+5000,6000,7.1815e-03,7.9310e-03,131.2
+6000,7000,6.7800e-03,7.3914e-03,138
+7000,8000,5.9445e-03,6.4126e-03,143.9
+8000,9000,5.3959e-03,5.8178e-03,149.3
+9000,10000,5.1226e-03,5.3981e-03,154.4

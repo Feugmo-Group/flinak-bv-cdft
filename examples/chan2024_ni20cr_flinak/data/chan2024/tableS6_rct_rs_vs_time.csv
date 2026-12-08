@@ -1,0 +1,36 @@
+# source: Chan et al., J. Electrochem. Soc. 171, 081501 (2024), doi:10.1149/1945-7111/ad6037, Supplementary Material; transcribed from MoltenFLiNaKSalt/papers/chan2024_morphological/supplements/SI.txt, checked against MoltenFLiNaKSalt/papers/chan2024_morphological/supplements/SI_pages_300dpi/p-7.png and p-8.png
+# table: Table S6 (SI p. 8) R_ct vs hold time per potential (same values as Fig. 13), with R_s = R_e and R_ct from the EEC tables S3-S5 for the same spectra
+# columns: E in V vs K+/K; t_s = time of the EIS measurement; R_ct_tableS6 as printed in Table S6; R_s_ohm_cm2 = R_e of Tables S3/S4/S5; R_ct_eec = R_ct column of Tables S3/S4/S5
+# notes: at 2.10 V, 7-9 ks, Table S6 (35.1, 35.8, 37.7) and Table S5 (37.53, 35.08, 37.73) disagree; both kept. Text states an 'order of magnitude decrease' of R_ct at 2.10 V, the tables show an increase
+# uncertainty: exact transcription of printed values (no digitisation error); stated +/- are the authors' spreads
+E_V_vs_KK,t_s,R_ct_tableS6_ohm_cm2,R_s_ohm_cm2,R_ct_eec_table_ohm_cm2
+1.75,1000,210,0.879,210
+1.75,2000,494,0.843,494
+1.75,3000,508,0.875,508
+1.75,4000,384,0.892,384
+1.75,5000,829,0.855,829
+1.75,6000,853,0.878,853
+1.75,7000,854,0.877,854
+1.75,8000,812,0.892,812
+1.75,9000,758,0.89,758
+1.75,10000,667,0.891,667
+1.9,1000,28.7,0.507,28.7
+1.9,2000,47.7,0.533,47.7
+1.9,3000,19.2,0.495,19.2
+1.9,4000,43.1,0.504,43.1
+1.9,5000,65.1,0.519,65.1
+1.9,6000,19.3,0.526,19.3
+1.9,7000,26.7,0.526,26.7
+1.9,8000,29.6,0.537,29.6
+1.9,9000,18.4,0.535,18.4
+1.9,10000,29.6,0.509,29.6
+2.1,1000,2.5,0.806,2.46
+2.1,2000,2.1,0.813,2.14
+2.1,3000,3.4,1.399,3.37
+2.1,4000,16.2,2.98,16.24
+2.1,5000,18.2,31.02,18.21
+2.1,6000,37.5,14.99,35.79
+2.1,7000,35.1,21.0,37.53
+2.1,8000,35.8,23.25,35.08
+2.1,9000,37.7,32.45,37.73
+2.1,10000,32.4,39.84,32.37

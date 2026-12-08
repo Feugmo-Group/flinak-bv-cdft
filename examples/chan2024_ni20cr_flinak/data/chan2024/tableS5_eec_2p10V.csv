@@ -1,0 +1,16 @@
+# source: Chan et al., J. Electrochem. Soc. 171, 081501 (2024), doi:10.1149/1945-7111/ad6037, Supplementary Material; transcribed from MoltenFLiNaKSalt/papers/chan2024_morphological/supplements/SI.txt, checked against MoltenFLiNaKSalt/papers/chan2024_morphological/supplements/SI_pages_300dpi/p-7.png and p-8.png
+# table: Table S5 (SI p. 8), EEC fit R_e + (CPE1 || R1) + (CPE2 || R2) of EIS at +2.10 V vs K+/K
+# columns: t_s = hold time at which EIS was measured; R_e = electrolyte (HF intercept) resistance; CPE Q in S s^alpha cm^-2; R in ohm cm^2; R_ct = R1 (+ R2); chi2 = goodness of fit (as printed x1e-3)
+# notes: 2000 s fitted with one time constant (CPE2/R2 blank). R_e rises from 0.8 to 15-40 ohm cm^2 after 4 ks. R_ct at 7-9 ks (37.53, 35.08, 37.73) differs from Table S6 (35.1, 35.8, 37.7): the paper's own inconsistency, not corrected here
+# uncertainty: exact transcription of printed values (no digitisation error); stated +/- are the authors' spreads
+t_s,R_e_ohm_cm2,CPE1_Q_S_s^a_cm-2,CPE1_alpha,R1_ohm_cm2,CPE2_Q_S_s^a_cm-2,CPE2_alpha,R2_ohm_cm2,R_ct_ohm_cm2,chi2_x1e-3
+1000,0.806,0.658,0.603,0.894,5.207,1.0,1.57,2.46,2.98
+2000,0.813,0.875,0.631,2.137,,,,2.14,2.28
+3000,1.399,0.347,0.624,2.489,0.006,0.799,0.885,3.37,8.53
+4000,2.98,0.244,1.0,5.988,0.032,0.368,10.3,16.24,1.14
+5000,31.02,0.053,0.005,0.425,14.78,0.601,17.8,18.21,0.644
+6000,14.99,0.008,0.47,20.7,0.144,0.83,15.1,35.79,0.053
+7000,21.0,0.007,0.464,21.2,0.086,0.814,16.3,37.53,0.091
+8000,23.25,0.006,0.479,20.7,0.06,0.745,14.4,35.08,0.292
+9000,32.45,0.016,0.235,28.7,0.067,0.829,9.07,37.73,0.266
+10000,39.84,0.036,0.493,24.2,0.006,0.368,8.15,32.37,0.587
